@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Encodage : permet d'afficher les accents (é, è, à...) -->
+    <meta charset="utf-8">
+    <!-- Indispensable pour le responsive : la page s'adapte à la largeur du téléphone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Site statique sur l'impact de l'Intelligence Artificielle sur les métiers">
+    <!-- Titre affiché dans l'onglet du navigateur -->
+    <title>IA &amp; Métiers – Accueil</title>
+    <!-- Lien vers la feuille de style externe (3e façon de définir les styles) -->
+    <link rel="stylesheet" href="css/style-index.css">
+</head>
+<body>
+
+    <!-- ========== a. HEADER : la bannière du site ========== -->
+    <header id="banniere">
+        <div class="logo-titre">
+            <img src="images/logo.svg" alt="Logo du site IA et Métiers" class="logo">
+            <div>
+                <h1>IA &amp; Métiers</h1>
+                <p class="slogan">Comprendre comment l'Intelligence Artificielle transforme le travail</p>
+            </div>
+        </div>
+        <!-- figure + figcaption : une image avec sa légende -->
+        <figure class="image-banniere">
+            <img src="images/banniere.svg" alt="Illustration : un humain connecté à un réseau d'IA">
+            <figcaption>L'humain et l'IA, de plus en plus connectés</figcaption>
+        </figure>
+    </header>
+
+    <!-- ========== b. NAV : menu vers les 3 catégories ========== -->
+    <nav id="menu-principal">
+        <ul>
+            <li><a href="index.html" class="actif">Accueil</a></li>
+            <li><a href="disparition.html">Métiers en voie de disparition</a></li>
+            <li><a href="transformation.html">Métiers en transformation</a></li>
+            <li><a href="emergents.html">Métiers émergents</a></li>
+        </ul>
+    </nav>
+
+    <!-- main : le contenu principal de la page -->
+    <main>
+
+        <!-- ========== c. SECTION : présentation globale du site ========== -->
+        <section id="presentation">
+
+            <!-- article : un contenu qui a du sens tout seul -->
+            <article class="intro">
+                <h2>Le rôle croissant de l'IA dans le monde professionnel</h2>
+                <p>L'évolution rapide de l'<strong>Intelligence Artificielle</strong> transforme en profondeur
+                   le marché du travail. Grâce à l'<abbr title="Optical Character Recognition">OCR</abbr>,
+                   au <em>machine learning</em> et à l'<strong>IA générative</strong>, les machines savent
+                   aujourd'hui lire des documents, reconnaître des images, comprendre la voix et produire
+                   du texte ou du code.</p>
+                <p>Ce site présente cet impact selon <mark>trois catégories de métiers</mark> :</p>
+
+                <!-- ol : liste ordonnée (numérotée) -->
+                <ol>
+                    <li>les métiers <strong>menacés de disparition</strong> (tâches répétitives, saisie manuelle) ;</li>
+                    <li>les métiers <strong>en transformation</strong>, où l'humain collabore avec la machine ;</li>
+                    <li>les <strong>nouveaux métiers</strong> créés par cette révolution technologique.</li>
+                </ol>
+
+                <!-- blockquote : une citation, cite : sa source -->
+                <blockquote>
+                    « L'IA ne remplacera pas les humains, mais les humains qui utilisent l'IA
+                    remplaceront ceux qui ne l'utilisent pas. »
+                    <cite>— idée largement reprise dans les médias spécialisés</cite>
+                </blockquote>
+            </article>
+
+            <!-- aside : contenu complémentaire, à côté de l'article -->
+            <aside class="chiffres">
+                <h3>Quelques chiffres</h3>
+                <div class="chiffre">
+                    <span class="nombre">83 M</span>
+                    <p>emplois supprimés d'ici 2027 dans le monde</p>
+                </div>
+                <div class="chiffre">
+                    <span class="nombre">69 M</span>
+                    <p>emplois créés sur la même période</p>
+                </div>
+                <p class="source">Source : Forum Économique Mondial, <em>Future of Jobs Report</em> 2023</p>
+            </aside>
+        </section>
+                <!-- ========== FRISE : Hier → Aujourd'hui → Demain ========== -->
+        <section id="frise">
+            <h2>L'IA et le travail : hier, aujourd'hui, demain</h2>
+            <!-- ol : liste ordonnée, car les étapes se suivent dans le temps -->
+            <ol class="frise-etapes">
+                <li class="etape etape-hier">
+                    <a href="disparition.html">
+                        <span class="point"></span>
+                        <span class="moment">Hier</span>
+                        <h3>Des métiers disparaissent</h3>
+                        <p>Les tâches répétitives sont automatisées.</p>
+                    </a>
+                </li>
+                <li class="etape etape-aujourdhui">
+                    <a href="transformation.html">
+                        <span class="point"></span>
+                        <span class="moment">Aujourd'hui</span>
+                        <h3>Des métiers se transforment</h3>
+                        <p>L'humain travaille avec la machine.</p>
+                    </a>
+                </li>
+                <li class="etape etape-demain">
+                    <a href="emergents.html">
+                        <span class="point"></span>
+                        <span class="moment">Demain</span>
+                        <h3>De nouveaux métiers émergent</h3>
+                        <p>L'IA crée des besoins inédits.</p>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ========== d. SECTION : tableau des 3 catégories ========== -->
+        <section id="categories">
+            <h2>Les trois catégories de métiers</h2>
+
+            <table>
+                <!-- caption : le titre du tableau -->
+                <caption>Cliquez sur une catégorie pour découvrir sa page détaillée</caption>
+
+                <!-- thead : la ligne d'en-tête (th = cellule d'en-tête) -->
+                <thead>
+                    <tr>
+                        <th>Catégorie</th>
+                        <th>Illustration</th>
+                        <th>Exemples de métiers</th>
+                        <th>Technologies en cause</th>
+                    </tr>
+                </thead>
+
+                <!-- tbody : le corps du tableau (td = cellule normale) -->
+                <tbody>
+                    <tr class="ligne-disparition">
+                        <td><a href="disparition.html">Métiers en voie de disparition</a></td>
+                        <td><img src="images/disparition.svg" alt="Icône métiers en disparition"></td>
+                        <td>Opérateur de saisie, agent de centre d'appels, caissier</td>
+                        <td>OCR avancé, agents vocaux, caisses automatiques</td>
+                    </tr>
+                    <tr class="ligne-transformation">
+                        <td><a href="transformation.html">Métiers en transformation</a></td>
+                        <td><img src="images/transformation.svg" alt="Icône métiers en transformation"></td>
+                        <td>Radiologue, développeur web, comptable</td>
+                        <td>Machine learning, assistants de code, automatisation</td>
+                    </tr>
+                    <tr class="ligne-emergents">
+                        <td><a href="emergents.html">Métiers émergents</a></td>
+                        <td><img src="images/emergents.svg" alt="Icône métiers émergents"></td>
+                        <td>Ingénieur prompt, éthicien de l'IA, auditeur d'algorithmes</td>
+                        <td>IA générative, grands modèles de langage</td>
+                    </tr>
+                </tbody>
+
+                <!-- tfoot : le pied du tableau ; colspan="4" fusionne 4 cellules -->
+                <tfoot>
+                    <tr>
+                        <td colspan="4">Sources : recherches web et IA générative (voir le pied de page)</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+
+    <!-- ========== e. FOOTER : liens externes ========== -->
+    <footer>
+        <div class="bloc-footer">
+            <h3>Pour aller plus loin</h3>
+            <ul>
+                <!-- target="_blank" : ouvre le lien dans un nouvel onglet -->
+                <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">Forum Économique Mondial – Future of Jobs Report</a></li>
+                <li><a href="https://www.ilo.org/fr" target="_blank">Organisation Internationale du Travail (OIT)</a></li>
+                <li><a href="https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-voici-metiers-plus-menaces-intelligence-artificielle-selon-etudes-plus-recentes-w2t8-136354/" target="_blank">Futura Sciences – Les métiers les plus menacés par l'IA</a></li>
+                <li><a href="https://www.journaldunet.com/ebusiness/le-net/1521439-prompt-engineer-ce-nouveau-metier-deja-indispensable/" target="_blank">Journal du Net – Prompt engineer, un nouveau métier</a></li>
+            </ul>
+        </div>
+        <div class="bloc-footer">
+            <h3>À propos</h3>
+            <p>Mini-projet Programmation Web 1 – ISG Tunis – 2026/2027</p>
+            <!-- address : coordonnées de l'auteur -->
+            <address>Réalisé par : Nom Prénom – email@exemple.com</address>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+/* =========================================================
+   Feuille de style COMMUNE aux 3 pages de catégories
+   (disparition.html, transformation.html, emergence.html)
+   La couleur change selon la classe du <body>.
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;        /* défilement doux vers les ancres #presentation, ... */
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* =================== HEADER =================== */
+.entete {
+    display: flex;                  /* Flexbox : logo | titres | illustration */
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px 50px;
+    color: white;
+    background-color: #334155;      /* couleur par défaut, remplacée selon la catégorie */
+}
+
+.logo {
+    width: 70px;
+    animation: rotation 12s linear infinite;
+}
+
+.titres {
+    flex: 1;
+    animation: glisser 0.8s ease-out;
+}
+
+.titres h1 {
+    font-size: 2.3em;
+}
+
+.titres p {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.illustration {
+    width: 180px;
+    border-radius: 16px;
+    transition: transform 0.5s;
+}
+
+.illustration:hover {
+    transform: scale(1.15);         /* zoom de l'image */
+}
+
+/* ---- Couleurs propres à chaque catégorie (sélecteur classe + descendant) ---- */
+.disparition .entete    { background: linear-gradient(135deg, #7f1d1d, #dc2626); }
+.transformation .entete { background: linear-gradient(135deg, #78350f, #f59e0b); }
+.emergence .entete      { background: linear-gradient(135deg, #14532d, #22c55e); }
+
+/* =================== NAV =================== */
+#menu-sections {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #0f172a;
+}
+
+#menu-sections ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+#menu-sections a {
+    display: block;
+    padding: 14px 22px;
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#menu-sections a:hover {
+    background-color: #1e293b;
+    color: #fde68a;
+}
+
+/* Sélecteur d'attribut ^= : liens qui commencent par "#" (ancres internes) */
+#menu-sections a[href^="#"]::before {
+    content: "# ";
+    color: #64748b;
+}
+
+a.retour {                          /* Sélecteur element.classe */
+    font-weight: bold;
+    background-color: #1e293b;
+}
+
+/* =================== CONTENEUR : main + aside =================== */
+.conteneur {
+    display: flex;                  /* Flexbox : main à gauche, aside à droite */
+    align-items: flex-start;
+    gap: 30px;
+    width: 92%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+main {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+aside {
+    flex: 1;
+    position: sticky;
+    top: 70px;                      /* l'aside reste visible sous le menu */
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* =================== SECTIONS =================== */
+section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 60px;        /* pour que le titre ne soit pas caché par le menu */
+}
+
+section > h2 {                      /* Sélecteur enfant direct */
+    font-size: 1.7em;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #cbd5e1;
+}
+
+.disparition section > h2    { color: #b91c1c; border-bottom-color: #fca5a5; }
+.transformation section > h2 { color: #b45309; border-bottom-color: #fcd34d; }
+.emergence section > h2      { color: #15803d; border-bottom-color: #86efac; }
+
+/* --- a. Présentation : articles côte à côte --- */
+.articles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.article-techno {
+    flex: 1 1 280px;                /* grandit, rétrécit, largeur de base 280px */
+    background-color: #f1f5f9;
+    padding: 20px;
+    border-radius: 10px;
+    border-top: 5px solid #64748b;
+}
+
+.disparition .article-techno    { border-top-color: #dc2626; }
+.transformation .article-techno { border-top-color: #f59e0b; }
+.emergence .article-techno      { border-top-color: #22c55e; }
+
+.article-techno h3 {
+    margin-bottom: 10px;
+}
+
+.article-techno p {
+    text-align: left;
+}
+
+.article-techno p + p.exemple {     /* frère adjacent + element.classe */
+    margin-top: 10px;
+    font-size: 0.9em;
+    font-style: italic;
+    color: #475569;
+}
+
+/* --- b. Liste des métiers : cartes --- */
+.cartes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.carte-metier {
+    flex: 1 1 calc(50% - 20px);     /* 2 cartes par ligne */
+    position: relative;
+    background-color: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 20px 45px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carte-metier:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.carte-metier h3 {
+    margin-bottom: 10px;
+}
+
+dt {
+    font-weight: bold;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+dd {
+    margin: 0 0 10px 0;
+}
+
+.badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white;
+    background-color: #64748b;
+}
+
+.disparition .badge    { background-color: #dc2626; }
+.transformation .badge { background-color: #d97706; }
+.emergence .badge      { background-color: #16a34a; }
+
+/* --- c. Compétences --- */
+#competences > p {
+    margin-bottom: 15px;
+}
+
+.liste-competences {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.liste-competences li {
+    background-color: #f1f5f9;
+    padding: 12px 15px 12px 45px;
+    border-radius: 8px;
+    position: relative;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.liste-competences li::before {     /* Pseudo-élément ::before : coche */
+    content: "✔";
+    position: absolute;
+    left: 15px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.liste-competences li:hover {
+    transform: translateX(10px);
+    background-color: #e2e8f0;
+}
+
+.liste-competences li:nth-child(odd) {
+    border-left: 4px solid #94a3b8;
+}
+
+/* =================== ASIDE (vidéo) =================== */
+aside h3 {
+    margin-bottom: 12px;
+}
+
+.video {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;            /* rapport 16/9 */
+}
+
+.video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+.legende {
+    margin-top: 10px;
+    font-size: 0.9em;
+    font-style: italic;
+    color: #475569;
+}
+
+/* =================== FOOTER =================== */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 25px;
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 30px 50px;
+}
+
+.bloc-footer {
+    flex: 1;
+    min-width: 240px;
+}
+
+footer h3 {
+    color: #fde68a;
+    margin-bottom: 10px;
+}
+
+footer ul {
+    padding-left: 20px;
+}
+
+footer a {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.reseaux {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.reseaux a {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #c4b5fd;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+.reseaux a:hover {
+    background-color: #c4b5fd;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.haut-page {
+    width: 100%;
+    text-align: center;
+}
+
+/* Sélecteur :not() : tous les liens du footer sauf ceux de .reseaux */
+footer ul:not(.reseaux) li {
+    margin-bottom: 6px;
+}
+
+/* =================== ANIMATIONS =================== */
+@keyframes glisser {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* =================== RESPONSIVE =================== */
+@media screen and (max-width: 900px) {
+    .conteneur {
+        flex-direction: column;     /* l'aside passe sous le main */
+        align-items: stretch;
+    }
+    aside {
+        position: static;
+    }
+    .entete {
+        padding: 20px;
+    }
+    .illustration {
+        width: 130px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .entete {
+        flex-direction: column;
+        text-align: center;
+    }
+    .titres h1 {
+        font-size: 1.7em;
+    }
+    #menu-sections ul {
+        flex-direction: column;
+        text-align: center;
+    }
+    #menu-sections {
+        position: static;
+    }
+    section {
+        padding: 20px;
+    }
+    .carte-metier {
+        flex-basis: 100%;           /* 1 carte par ligne sur téléphone */
+    }
+    footer {
+        padding: 20px;
+    }
+}
