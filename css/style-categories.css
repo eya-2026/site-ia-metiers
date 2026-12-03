@@ -1,8 +1,22 @@
 /* =========================================================
-   Feuille de style COMMUNE aux 3 pages de catégories
-   (disparition.html, transformation.html, emergence.html)
-   La couleur change selon la classe du <body>.
+   FEUILLE DE STYLE COMMUNE AUX 3 PAGES DE CATÉGORIES
+   (disparition.html, transformation.html, emergents.html)
+   ---------------------------------------------------------
+   Même charte que l'accueil : texte #2d3748, titres #1e3a5f,
+   boîtes blanches en « verre », polices Trebuchet MS / Segoe UI.
+   La classe du <body> choisit la couleur, le fond et la photo :
+     .disparition    → rouge   #c53030
+     .transformation → orange  #c05621
+     .emergents      → vert    #2f855a
+   ---------------------------------------------------------
+   Plan : 1. Base  2. Couleurs par catégorie  3. Header  4. Menu
+          5. Conteneur  6. Sections  7. Cartes 3D + jauges
+          8. Compétences  9. Aside  10. Footer  11. Bouton haut
+          12. Animations  13. Responsive
    ========================================================= */
+
+
+/* =================== 1. BASE =================== */
 
 * {
     margin: 0;
@@ -11,30 +25,146 @@
 }
 
 html {
-    scroll-behavior: smooth;        /* défilement doux vers les ancres #presentation, ... */
+    scroll-behavior: smooth;           /* défilement doux vers les ancres # */
 }
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f8fafc;
-    color: #1e293b;
+    font-size: 16px;
     line-height: 1.6;
+    color: #2d3748;
+    background-color: #1a202c;         /* couleur de secours si l'image ne charge pas */
+    background-position: center;
+    background-size: cover;            /* l'image couvre tout l'écran */
+    background-repeat: no-repeat;
+    background-attachment: fixed;      /* l'image reste fixe pendant le défilement */
 }
 
-/* =================== HEADER =================== */
+h1, h2, h3 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #1e3a5f;
+    line-height: 1.3;
+}
+
+a {
+    color: #2c5282;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;                   /* aucune image ne dépasse de sa boîte */
+    height: auto;
+}
+
+
+/* =================== 2. COULEURS ET IMAGES PAR CATÉGORIE ===================
+   Sélecteur element.classe (body.disparition) et classe + descendant
+   (.disparition .badge) : une seule feuille pour 3 pages différentes. */
+
+/* Image de fond de la page */
+body.disparition    { background-image: url("../images/fond-disparition.svg"); }
+body.transformation { background-image: url("../images/fond-transformation.svg"); }
+body.emergents      { background-image: url("../images/fond-emergents.svg"); }
+
+/* Header : un dégradé à la couleur de la catégorie (la photo est affichée à droite, en entier) */
+.disparition .entete {
+    background: linear-gradient(120deg, rgba(60, 10, 25, 0.92), rgba(155, 28, 28, 0.78));
+    border-bottom-color: #c53030;
+}
+.transformation .entete {
+    background: linear-gradient(120deg, rgba(66, 32, 6, 0.92), rgba(192, 86, 33, 0.78));
+    border-bottom-color: #c05621;
+}
+.emergents .entete {
+    background: linear-gradient(120deg, rgba(3, 40, 36, 0.92), rgba(47, 133, 90, 0.78));
+    border-bottom-color: #2f855a;
+}
+
+/* Couleur d'accent des éléments de la page */
+.disparition .numero,
+.disparition #menu-sections a.retour,
+.disparition .badge,
+.disparition .bouton-haut          { background-color: #c53030; }
+.transformation .numero,
+.transformation #menu-sections a.retour,
+.transformation .badge,
+.transformation .bouton-haut       { background-color: #c05621; }
+.emergents .numero,
+.emergents #menu-sections a.retour,
+.emergents .badge,
+.emergents .bouton-haut            { background-color: #2f855a; }
+
+.disparition section > h2,
+.disparition .article-techno,
+.disparition blockquote,
+.disparition .le-saviez-vous       { border-color: #c53030; }
+.transformation section > h2,
+.transformation .article-techno,
+.transformation blockquote,
+.transformation .le-saviez-vous    { border-color: #c05621; }
+.emergents section > h2,
+.emergents .article-techno,
+.emergents blockquote,
+.emergents .le-saviez-vous         { border-color: #2f855a; }
+
+/* Le verso garde son cadre gris clair : seule la bande du haut prend la couleur */
+.disparition .verso    { border-top-color: #c53030; }
+.transformation .verso { border-top-color: #c05621; }
+.emergents .verso      { border-top-color: #2f855a; }
+
+.disparition .jauge-rempli    { background: linear-gradient(to right, #feb2b2, #c53030); }
+.transformation .jauge-rempli { background: linear-gradient(to right, #fbd38d, #c05621); }
+.emergents .jauge-rempli      { background: linear-gradient(to right, #9ae6b4, #2f855a); }
+
+.disparition .liste-competences li::before    { color: #c53030; }
+.transformation .liste-competences li::before { color: #c05621; }
+.emergents .liste-competences li::before      { color: #2f855a; }
+
+.disparition #menu-sections a[href^="#"]:hover    { border-bottom-color: #c53030; color: #c53030; }
+.transformation #menu-sections a[href^="#"]:hover { border-bottom-color: #c05621; color: #c05621; }
+.emergents #menu-sections a[href^="#"]:hover      { border-bottom-color: #2f855a; color: #2f855a; }
+
+
+/* =================== 3. HEADER : titre à gauche, photo à droite =================== */
+
 .entete {
-    display: flex;                  /* Flexbox : logo | titres | illustration */
+    padding: 35px 60px;
+    border-bottom: 6px solid #718096;
+    backdrop-filter: blur(4px);
+    /* FLEXBOX n°1 : les titres à gauche, la photo à droite */
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
-    padding: 25px 50px;
-    color: white;
-    background-color: #334155;      /* couleur par défaut, remplacée selon la catégorie */
+    gap: 40px;
 }
 
 .logo {
-    width: 70px;
-    animation: rotation 12s linear infinite;
+    width: 64px;
+    display: block;
+    margin-bottom: 14px;
+    transition: transform 0.6s;
+}
+
+.logo:hover {
+    transform: rotate(360deg);         /* le logo fait un tour sur lui-même */
+}
+
+/* La photo de la catégorie, visible en entier, encadrée comme une photo imprimée */
+.photo-entete {
+    width: 460px;
+    max-width: 45%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    transform: rotate(1.5deg);         /* légèrement penchée */
+    transition: transform 0.5s;
+    animation: apparaitre 1s ease-out;
+}
+
+.photo-entete:hover {
+    transform: rotate(0deg) scale(1.04);   /* se redresse et grossit au survol */
 }
 
 .titres {
@@ -42,240 +172,384 @@ body {
     animation: glisser 0.8s ease-out;
 }
 
+.numero {                              /* petite étiquette « Catégorie 1 sur 3 » */
+    display: inline-block;
+    color: #ffffff;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
 .titres h1 {
-    font-size: 2.3em;
+    color: #ffffff;
+    font-size: 2.6em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 }
 
-.titres p {
+.sous-titre {
+    color: #f7fafc;
     font-style: italic;
-    opacity: 0.9;
+    font-size: 1.1em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
-.illustration {
-    width: 180px;
-    border-radius: 16px;
-    transition: transform 0.5s;
-}
 
-.illustration:hover {
-    transform: scale(1.15);         /* zoom de l'image */
-}
+/* =================== 4. MENU DES SECTIONS =================== */
 
-/* ---- Couleurs propres à chaque catégorie (sélecteur classe + descendant) ---- */
-.disparition .entete    { background: linear-gradient(135deg, #7f1d1d, #dc2626); }
-.transformation .entete { background: linear-gradient(135deg, #78350f, #f59e0b); }
-.emergence .entete      { background: linear-gradient(135deg, #14532d, #22c55e); }
-
-/* =================== NAV =================== */
 #menu-sections {
-    position: sticky;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    position: sticky;                  /* reste collé en haut */
     top: 0;
-    z-index: 10;
-    background-color: #0f172a;
+    z-index: 100;
 }
 
 #menu-sections ul {
+    list-style: none;
+    /* FLEXBOX n°2 : les liens côte à côte, centrés */
     display: flex;
     justify-content: center;
-    list-style: none;
 }
 
 #menu-sections a {
     display: block;
-    padding: 14px 22px;
-    color: #e2e8f0;
-    text-decoration: none;
-    transition: background-color 0.3s, color 0.3s;
+    padding: 15px 22px;
+    color: #1e3a5f;
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 
 #menu-sections a:hover {
-    background-color: #1e293b;
-    color: #fde68a;
+    background-color: #f5f7fa;
 }
 
-/* Sélecteur d'attribut ^= : liens qui commencent par "#" (ancres internes) */
+/* Attribut ^= : les liens dont le href COMMENCE par "#" (ancres internes) */
 #menu-sections a[href^="#"]::before {
     content: "# ";
-    color: #64748b;
+    color: #a0aec0;
 }
 
-a.retour {                          /* Sélecteur element.classe */
-    font-weight: bold;
-    background-color: #1e293b;
+#menu-sections a.retour {              /* element.classe */
+    color: #ffffff;
 }
 
-/* =================== CONTENEUR : main + aside =================== */
+#menu-sections a.retour:hover {
+    filter: brightness(1.15);          /* le bouton s'éclaircit au survol */
+}
+
+
+/* =================== 5. CONTENEUR : main + aside =================== */
+
 .conteneur {
-    display: flex;                  /* Flexbox : main à gauche, aside à droite */
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+    /* FLEXBOX n°3 : main (3 parts) à gauche, aside (1 part) à droite */
+    display: flex;
     align-items: flex-start;
     gap: 30px;
-    width: 92%;
-    max-width: 1250px;
-    margin: 35px auto;
 }
 
 main {
     flex: 3;
+    /* FLEXBOX n°4 : les sections empilées */
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
 
+/* Sections et aside en « verre dépoli » */
+section, aside {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 aside {
     flex: 1;
-    position: sticky;
-    top: 70px;                      /* l'aside reste visible sous le menu */
-    background-color: white;
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;                  /* la vidéo reste visible pendant le défilement */
+    top: 75px;
 }
 
-/* =================== SECTIONS =================== */
+
+/* =================== 6. SECTIONS =================== */
+
 section {
-    background-color: white;
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    scroll-margin-top: 60px;        /* pour que le titre ne soit pas caché par le menu */
+    scroll-margin-top: 70px;           /* le titre n'est pas caché sous le menu */
+    animation: apparaitre 0.8s ease-out both;
 }
 
-section > h2 {                      /* Sélecteur enfant direct */
-    font-size: 1.7em;
+/* :nth-child : chaque section apparaît un peu après la précédente */
+main section:nth-child(2) { animation-delay: 0.15s; }
+main section:nth-child(3) { animation-delay: 0.3s; }
+
+section > h2 {                         /* enfant direct > */
+    font-size: 1.6em;
+    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 5px solid #718096;
+}
+
+/* Frère adjacent + : le paragraphe qui suit directement le titre */
+section > h2 + p {
     margin-bottom: 20px;
-    padding-bottom: 8px;
-    border-bottom: 3px solid #cbd5e1;
+    color: #4a5568;
 }
 
-.disparition section > h2    { color: #b91c1c; border-bottom-color: #fca5a5; }
-.transformation section > h2 { color: #b45309; border-bottom-color: #fcd34d; }
-.emergence section > h2      { color: #15803d; border-bottom-color: #86efac; }
-
-/* --- a. Présentation : articles côte à côte --- */
+/* --- Présentation --- */
 .articles {
+    /* FLEXBOX n°5 : les articles côte à côte, passent à la ligne si besoin */
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
 }
 
 .article-techno {
-    flex: 1 1 280px;                /* grandit, rétrécit, largeur de base 280px */
-    background-color: #f1f5f9;
+    flex: 1 1 280px;                   /* grandit, rétrécit, largeur de base 280px */
+    background-color: #f5f7fa;
     padding: 20px;
     border-radius: 10px;
-    border-top: 5px solid #64748b;
+    border-top: 4px solid #718096;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.disparition .article-techno    { border-top-color: #dc2626; }
-.transformation .article-techno { border-top-color: #f59e0b; }
-.emergence .article-techno      { border-top-color: #22c55e; }
+.article-techno:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
 
 .article-techno h3 {
     margin-bottom: 10px;
 }
 
-.article-techno p {
-    text-align: left;
-}
-
-.article-techno p + p.exemple {     /* frère adjacent + element.classe */
+.exemple {
     margin-top: 10px;
     font-size: 0.9em;
     font-style: italic;
-    color: #475569;
+    color: #718096;
 }
 
-/* --- b. Liste des métiers : cartes --- */
+abbr {
+    cursor: help;
+    text-decoration: underline dotted;
+}
+
+.schema {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.schema img {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;                    /* centrée */
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    transition: transform 0.4s;
+}
+
+.schema img:hover {
+    transform: scale(1.03);            /* léger zoom au survol */
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 0.9em;
+    font-style: italic;
+    color: #718096;
+}
+
+
+/* =================== 7. CARTES MÉTIERS 3D + JAUGES =================== */
+
+.note-jauge {
+    font-size: 0.9em;
+    font-style: italic;
+}
+
 .cartes {
+    /* FLEXBOX n°6 : 2 cartes par ligne */
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
 }
 
+/* La carte = la « table » sur laquelle on retourne la carte à jouer */
 .carte-metier {
-    flex: 1 1 calc(50% - 20px);     /* 2 cartes par ligne */
+    flex: 1 1 calc(50% - 20px);
+    height: 220px;                     /* hauteur fixe : les 2 faces sont superposées */
+    perspective: 900px;                /* profondeur 3D */
+    cursor: pointer;
+    scroll-margin-top: 80px;           /* arrivée depuis le sous-menu de l'accueil */
+}
+
+/* L'intérieur = la carte elle-même, c'est elle qui pivote */
+.carte-interieur {
     position: relative;
-    background-color: white;
-    border: 2px solid #e2e8f0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s;
+}
+
+.carte-metier:hover .carte-interieur {
+    transform: rotateY(180deg);        /* demi-tour au survol */
+}
+
+/* Pseudo-classe :target : la carte visée par le lien du sous-menu est mise en valeur */
+.carte-metier:target .face {
+    box-shadow: 0 0 0 4px #f6e05e;
+}
+
+/* Les 2 faces, posées l'une sur l'autre */
+.face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
     border-radius: 12px;
-    padding: 20px 20px 45px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    backface-visibility: hidden;       /* une face vue de dos est invisible */
+    -webkit-backface-visibility: hidden;
 }
 
-.carte-metier:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+.verso {
+    transform: rotateY(180deg);        /* le verso part déjà retourné */
+    background-color: #f8fafc;
+    border-top: 4px solid #718096;
 }
 
-.carte-metier h3 {
-    margin-bottom: 10px;
+.face h3 {
+    margin-bottom: 12px;
+}
+
+.jauge-titre {
+    font-size: 0.9em;
+    color: #4a5568;
+    margin-bottom: 8px;
+}
+
+/* La jauge : un « réservoir » gris + un « liquide » coloré */
+.jauge {
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.jauge-rempli {
+    height: 100%;
+    border-radius: 6px;
+    animation: remplir 1.5s ease-out 0.6s both;   /* se remplit au chargement */
+}
+
+/* La largeur dépend du niveau (sélecteur de 2 classes collées) */
+.jauge-rempli.niveau-tres-fort { width: 92%; }
+.jauge-rempli.niveau-fort      { width: 72%; }
+.jauge-rempli.niveau-moyen     { width: 50%; }
+
+.astuce {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    font-size: 0.8em;
+    font-style: italic;
+    color: #a0aec0;
 }
 
 dt {
+    font-size: 0.8em;
     font-weight: bold;
-    font-size: 0.85em;
     text-transform: uppercase;
-    color: #64748b;
+    letter-spacing: 1px;
+    color: #718096;
 }
 
 dd {
-    margin: 0 0 10px 0;
+    margin-bottom: 10px;
 }
 
-.badge {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    padding: 3px 12px;
-    border-radius: 20px;
-    font-size: 0.8em;
-    font-weight: bold;
-    color: white;
-    background-color: #64748b;
+dd:last-child {                        /* :last-child */
+    margin-bottom: 0;
 }
 
-.disparition .badge    { background-color: #dc2626; }
-.transformation .badge { background-color: #d97706; }
-.emergence .badge      { background-color: #16a34a; }
 
-/* --- c. Compétences --- */
-#competences > p {
-    margin-bottom: 15px;
-}
+/* =================== 8. COMPÉTENCES =================== */
 
 .liste-competences {
     list-style: none;
+    /* FLEXBOX n°7 : les compétences empilées */
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 20px;
 }
 
 .liste-competences li {
-    background-color: #f1f5f9;
-    padding: 12px 15px 12px 45px;
-    border-radius: 8px;
     position: relative;
+    background-color: #f5f7fa;
+    padding: 12px 15px 12px 45px;
+    border-radius: 10px;
+    border-left: 4px solid #cbd5e0;
     transition: transform 0.3s, background-color 0.3s;
 }
 
-.liste-competences li::before {     /* Pseudo-élément ::before : coche */
+.liste-competences li::before {       /* ::before : coche */
     content: "✔";
     position: absolute;
-    left: 15px;
+    left: 16px;
     font-weight: bold;
-    color: #16a34a;
 }
 
 .liste-competences li:hover {
-    transform: translateX(10px);
-    background-color: #e2e8f0;
+    transform: translateX(8px);
+    background-color: #edf2f7;
 }
 
-.liste-competences li:nth-child(odd) {
-    border-left: 4px solid #94a3b8;
+.liste-competences li:first-child {    /* :first-child */
+    border-left-color: #1e3a5f;
 }
 
-/* =================== ASIDE (vidéo) =================== */
+/* Frère général ~ : tous les li qui suivent le premier */
+.liste-competences li:first-child ~ li {
+    border-left-color: #cbd5e0;
+}
+
+blockquote {
+    background-color: #f5f7fa;
+    border-left: 4px solid #718096;
+    padding: 15px 20px;
+    font-style: italic;
+    border-radius: 0 10px 10px 0;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85em;
+    color: #718096;
+}
+
+
+/* =================== 9. ASIDE : vidéo + le saviez-vous =================== */
+
 aside h3 {
     margin-bottom: 12px;
 }
@@ -283,7 +557,7 @@ aside h3 {
 .video {
     position: relative;
     width: 100%;
-    padding-top: 56.25%;            /* rapport 16/9 */
+    padding-top: 56.25%;               /* 9 / 16 = 56,25 % : format 16/9 */
 }
 
 .video iframe {
@@ -293,132 +567,245 @@ aside h3 {
     width: 100%;
     height: 100%;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .legende {
     margin-top: 10px;
     font-size: 0.9em;
     font-style: italic;
-    color: #475569;
+    color: #718096;
 }
 
-/* =================== FOOTER =================== */
+.le-saviez-vous {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f5f7fa;
+    border-radius: 10px;
+    border-left: 4px solid #718096;
+}
+
+.le-saviez-vous h3 {
+    font-size: 1em;
+    margin-bottom: 6px;
+}
+
+.le-saviez-vous p {
+    font-size: 0.92em;
+}
+
+.le-saviez-vous .source {
+    margin-top: 6px;
+    font-size: 0.8em;
+    color: #718096;
+}
+
+
+/* =================== 10. FOOTER =================== */
+
 footer {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    color: #e2e8f0;
+    padding: 30px 60px;
+    /* FLEXBOX n°8 : les 3 blocs côte à côte */
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 25px;
-    background-color: #0f172a;
-    color: #cbd5e1;
-    padding: 30px 50px;
+    justify-content: space-between;
+    gap: 30px;
 }
 
 .bloc-footer {
     flex: 1;
-    min-width: 240px;
+    min-width: 230px;
 }
 
 footer h3 {
-    color: #fde68a;
+    color: #ffffff;
     margin-bottom: 10px;
 }
 
-footer ul {
+/* :not() : toutes les listes du footer SAUF celle des réseaux */
+footer ul:not(.reseaux) {
     padding-left: 20px;
+    list-style: square;
+}
+
+footer li + li {
+    margin-top: 4px;
 }
 
 footer a {
-    color: #c4b5fd;
-    text-decoration: none;
+    color: #bee3f8;
 }
 
 footer a:hover {
-    color: white;
+    color: #ffffff;
     text-decoration: underline;
 }
 
+footer address {
+    margin-top: 12px;
+    font-style: normal;
+    font-size: 0.85em;
+    color: #a0aec0;
+}
+
 .reseaux {
-    display: flex;
-    gap: 15px;
     list-style: none;
-    padding-left: 0;
+    /* FLEXBOX n°9 : boutons des réseaux sociaux en ligne */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .reseaux a {
     display: inline-block;
-    padding: 6px 14px;
-    border: 1px solid #c4b5fd;
+    padding: 6px 16px;
+    border: 1px solid #bee3f8;
     border-radius: 20px;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.reseaux a:hover {
-    background-color: #c4b5fd;
-    color: #0f172a;
+footer .reseaux a:hover {
+    background-color: #bee3f8;
+    color: #1e3a5f;
     text-decoration: none;
 }
 
-.haut-page {
-    width: 100%;
-    text-align: center;
+
+/* =================== 11. BOUTON « RETOUR EN HAUT » =================== */
+
+.bouton-haut {
+    position: fixed;                   /* fixé à l'écran */
+    right: 25px;
+    bottom: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 1.5em;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    z-index: 200;
+    /* FLEXBOX : centre la flèche dans le rond */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s;
 }
 
-/* Sélecteur :not() : tous les liens du footer sauf ceux de .reseaux */
-footer ul:not(.reseaux) li {
-    margin-bottom: 6px;
+.bouton-haut:hover {
+    transform: translateY(-5px);
 }
 
-/* =================== ANIMATIONS =================== */
+
+/* =================== 12. ANIMATIONS (@keyframes) =================== */
+
+/* Le titre arrive en glissant depuis la gauche */
 @keyframes glisser {
     from { opacity: 0; transform: translateX(-40px); }
     to   { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes rotation {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+/* Les sections apparaissent en montant */
+@keyframes apparaitre {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* =================== RESPONSIVE =================== */
+/* La jauge se remplit de 0 jusqu'à sa largeur */
+@keyframes remplir {
+    from { width: 0; }
+}
+
+
+/* =================== 13. RESPONSIVE (media queries) =================== */
+
+/* Tablettes / petits ordinateurs : moins de 900px */
 @media screen and (max-width: 900px) {
+    .entete {
+        padding: 25px 30px;
+        gap: 25px;
+    }
+    .titres h1 {
+        font-size: 2em;
+    }
     .conteneur {
-        flex-direction: column;     /* l'aside passe sous le main */
+        flex-direction: column;        /* l'aside passe SOUS le main */
         align-items: stretch;
     }
     aside {
         position: static;
     }
-    .entete {
-        padding: 20px;
-    }
-    .illustration {
-        width: 130px;
+    .carte-metier {
+        flex-basis: 100%;              /* 1 carte par ligne */
     }
 }
 
+/* Téléphones : moins de 600px */
 @media screen and (max-width: 600px) {
     .entete {
-        flex-direction: column;
+        flex-direction: column;        /* titres au-dessus, photo en dessous */
         text-align: center;
+        padding: 25px 20px;
+    }
+    .logo {
+        margin: 0 auto 12px;
+    }
+    .photo-entete {
+        max-width: 100%;
+        transform: none;
     }
     .titres h1 {
         font-size: 1.7em;
     }
-    #menu-sections ul {
-        flex-direction: column;
-        text-align: center;
-    }
     #menu-sections {
         position: static;
+    }
+    #menu-sections ul {
+        flex-direction: column;        /* menu vertical */
+        text-align: center;
     }
     section {
         padding: 20px;
     }
+    /* Pas de survol sur téléphone : la carte s'affiche à plat, recto puis verso */
     .carte-metier {
-        flex-basis: 100%;           /* 1 carte par ligne sur téléphone */
+        height: auto;
+        perspective: none;
+        cursor: default;
+    }
+    .carte-metier:hover .carte-interieur {
+        transform: none;
+    }
+    .carte-interieur,
+    .face {
+        height: auto;
+    }
+    .face {
+        position: static;
+        backface-visibility: visible;
+        -webkit-backface-visibility: visible;
+    }
+    .recto {
+        border-radius: 12px 12px 0 0;
+    }
+    .verso {
+        transform: none;
+        border-radius: 0 0 12px 12px;
+    }
+    .verso h3,
+    .astuce {
+        display: none;
     }
     footer {
-        padding: 20px;
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+    .bouton-haut {
+        right: 15px;
+        bottom: 15px;
+        width: 44px;
+        height: 44px;
     }
 }

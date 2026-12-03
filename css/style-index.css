@@ -1,21 +1,30 @@
 /* =========================================================
-   CHARTE GRAPHIQUE DU SITE « IA & Métiers » – thème Clair et pro
+   FEUILLE DE STYLE DE LA PAGE PRINCIPALE (index.html)
    ---------------------------------------------------------
-   Principale      : #1e3a5f (bleu marine)   | claire : #2c5282
-   Fond page       : #f5f7fa                 | boîtes : #ffffff
-   Texte           : #2d3748                 | secondaire : #718096
-   Bordures        : #e2e8f0
-   Accents         : disparition #c53030 | transformation #c05621
-                     émergents   #2f855a | accueil        #3182ce
-   Polices         : titres "Trebuchet MS" | texte "Segoe UI"
-   Boîtes          : border-radius 8px, ombre légère
+   Charte commune au site « IA & Métiers »
+   Texte          : #2d3748   | secondaire : #718096
+   Bleu marine    : #1e3a5f   | boîtes : blanc en « verre » (rgba)
+   Accent accueil : violet #6d28d9
+   Catégories     : disparition #c53030 | transformation #c05621 | émergents #2f855a
+   Polices        : titres "Trebuchet MS" | texte "Segoe UI"
+   ---------------------------------------------------------
+   Plan : 1. Base  2. Header  3. Menu + sous-menus  4. Présentation
+          5. Frise  6. Tableau  7. FAQ  8. Footer  9. Bouton haut
+          10. Page « Se préparer »  11. Animations  12. Responsive
    ========================================================= */
 
-/* ---------- Base commune (identique dans les 2 fichiers CSS) ---------- */
+
+/* =================== 1. BASE =================== */
+
+/* Sélecteur universel * : remise à zéro */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box;            /* la largeur inclut padding + bordure */
+}
+
+html {
+    scroll-behavior: smooth;           /* défilement doux vers les ancres # */
 }
 
 body {
@@ -23,13 +32,15 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: #2d3748;
-    background-color: #f5f7fa;
-    /* FLEXBOX n°1 : le body empile header, nav, main et footer */
+    /* Image de fond : couvre l'écran et reste fixe pendant le défilement */
+    background: #120a33 url("../images/fond-accueil.svg") center / cover no-repeat fixed;
+    /* FLEXBOX n°1 : header, nav, main et footer empilés */
     display: flex;
     flex-direction: column;
-    min-height: 100vh;             /* au moins la hauteur de l'écran */
+    min-height: 100vh;
 }
 
+/* Sélecteur de groupe (virgule) */
 h1, h2, h3 {
     font-family: "Trebuchet MS", Arial, sans-serif;
     color: #1e3a5f;
@@ -41,17 +52,28 @@ a {
     text-decoration: none;
 }
 
-/* =================== a. HEADER =================== */
-#banniere {                        /* sélecteur #id */
-    background-color: #1e3a5f;
-    padding: 30px 60px;
-    /* FLEXBOX n°2 : logo+titre à gauche, image à droite */
-    display: flex;
-    justify-content: space-between; /* écartés aux deux extrémités */
-    align-items: center;            /* centrés verticalement */
+/* Aucune image ne dépasse de sa boîte (bonne pratique responsive) */
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-.logo-titre {                      /* sélecteur .classe */
+
+/* =================== 2. HEADER =================== */
+
+#banniere {                            /* sélecteur #id */
+    background-color: rgba(18, 10, 51, 0.35);   /* semi-transparent : on voit le fond */
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 30px 60px;
+    /* FLEXBOX n°2 : logo + titre à gauche, image à droite */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: descendre 0.8s ease-out;
+}
+
+.logo-titre {                          /* sélecteur .classe */
     /* FLEXBOX n°3 : logo et titre côte à côte */
     display: flex;
     align-items: center;
@@ -59,20 +81,19 @@ a {
 }
 
 .logo {
-    
     width: 80px;
-    height: auto;
     animation: pulsation 3s ease-in-out infinite;   /* le logo « respire » en boucle */
 }
 
-#banniere h1 {                     /* sélecteur descendant */
+#banniere h1 {                         /* sélecteur descendant */
     color: #ffffff;
     font-size: 2.6em;
     letter-spacing: 1px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 }
 
 .slogan {
-    color: #bee3f8;
+    color: #e9d5ff;
     font-style: italic;
 }
 
@@ -80,84 +101,195 @@ a {
     text-align: center;
 }
 
+/* L'illustration de la bannière, encadrée comme une photo imprimée */
 .image-banniere img {
-    width: 260px;
+    width: 420px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    transform: rotate(1.5deg);         /* légèrement penchée */
+    transition: transform 0.5s;
 }
 
-figcaption {
-    color: #bee3f8;
+.image-banniere img:hover {
+    transform: rotate(0deg) scale(1.04);   /* se redresse et grossit au survol */
+}
+
+.image-banniere figcaption {
+    margin-top: 10px;
+    color: #e9d5ff;
     font-size: 0.85em;
 }
 
-/* =================== b. NAV =================== */
+
+/* =================== 3. MENU PRINCIPAL + SOUS-MENUS =================== */
+
 #menu-principal {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    position: sticky;              /* le menu reste collé en haut quand on défile */
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    position: sticky;                  /* le menu reste collé en haut */
     top: 0;
-    z-index: 10;                   /* il passe au-dessus du reste */
+    z-index: 100;                      /* au-dessus du reste de la page */
 }
 
-#menu-principal ul {
-    list-style: none;              /* enlève les puces */
+/* Enfant direct > : seulement la liste du 1er niveau */
+#menu-principal > ul {
+    list-style: none;
     /* FLEXBOX n°4 : les liens côte à côte, centrés */
     display: flex;
     justify-content: center;
 }
 
-#menu-principal > ul > li > a {    /* sélecteur enfant direct > */
+#menu-principal > ul > li {
+    position: relative;                /* repère pour placer le sous-menu */
+}
+
+#menu-principal > ul > li > a {
     display: block;
-    padding: 16px 24px;
+    padding: 16px 22px;
     color: #1e3a5f;
     font-weight: bold;
     border-bottom: 3px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 
-#menu-principal a:hover {          /* pseudo-classe :hover */
+#menu-principal > ul > li > a:hover,
+#menu-principal a.actif {
+    background-color: #f5f3ff;
+    border-bottom-color: #6d28d9;
+    color: #6d28d9;
+}
+
+/* Petite flèche ▾ qui pivote quand le sous-menu s'ouvre */
+.fleche {
+    display: inline-block;
+    font-size: 0.8em;
+    transition: transform 0.3s;
+}
+
+/* --- Le sous-menu : caché par défaut --- */
+.sous-menu {
+    list-style: none;
+    position: absolute;                /* placé sous le lien, par-dessus la page */
+    top: 100%;
+    left: 0;
+    min-width: 280px;
+    background-color: #ffffff;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+    border-top: 4px solid #6d28d9;
+    padding: 8px 0;
+    /* caché : invisible, légèrement remonté, et non cliquable */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+/* --- Au survol (ou au clavier avec :focus-within), le sous-menu apparaît sans cliquer --- */
+.menu-deroulant:hover .sous-menu,
+.menu-deroulant:focus-within .sous-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-deroulant:hover .fleche {
+    transform: rotate(180deg);
+}
+
+.sous-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: #2d3748;
+    font-weight: normal;
+    transition: background-color 0.2s, padding-left 0.2s;
+}
+
+.sous-menu a:hover {
     background-color: #f5f7fa;
-    border-bottom-color: #3182ce;
+    padding-left: 28px;                /* le lien glisse un peu vers la droite */
 }
 
-#menu-principal a.actif {          /* sélecteur element.classe (précédé de l'id pour être plus prioritaire) */
-    border-bottom-color: #3182ce;
-    color: #3182ce;
+/* Pseudo-élément ::before : un petit point devant chaque métier */
+.sous-menu li:not(.voir-tout) a::before {
+    content: "• ";
+    font-weight: bold;
 }
+
+/* Le dernier lien « Voir toute la catégorie » est séparé par un trait */
+.sous-menu li.voir-tout {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 6px;
+}
+
+.sous-menu li.voir-tout a {
+    font-weight: bold;
+}
+
+.sous-menu li.voir-tout a::after {     /* pseudo-élément ::after : flèche */
+    content: " →";
+}
+
+/* Une couleur par catégorie (sélecteur classe + descendant) */
+.menu-disparition .sous-menu       { border-top-color: #c53030; }
+.menu-transformation .sous-menu    { border-top-color: #c05621; }
+.menu-emergents .sous-menu         { border-top-color: #2f855a; }
+
+.menu-disparition .sous-menu a::before,
+.menu-disparition .voir-tout a     { color: #c53030; }
+.menu-transformation .sous-menu a::before,
+.menu-transformation .voir-tout a  { color: #c05621; }
+.menu-emergents .sous-menu a::before,
+.menu-emergents .voir-tout a       { color: #2f855a; }
 
 /* Sélecteurs d'attribut [href="..."] : chaque catégorie souligne avec sa couleur */
-#menu-principal a[href="disparition.html"]:hover    { border-bottom-color: #c53030; }
-#menu-principal a[href="transformation.html"]:hover { border-bottom-color: #c05621; }
-#menu-principal a[href="emergents.html"]:hover      { border-bottom-color: #2f855a; }
+#menu-principal a[href="disparition.html"]:hover    { border-bottom-color: #c53030; color: #c53030; }
+#menu-principal a[href="transformation.html"]:hover { border-bottom-color: #c05621; color: #c05621; }
+#menu-principal a[href="emergents.html"]:hover      { border-bottom-color: #2f855a; color: #2f855a; }
 
-/* =================== MAIN =================== */
+
+/* =================== MAIN : boîtes en « verre dépoli » =================== */
+
 main {
-    flex: 1;                       /* prend toute la place restante -> footer en bas */
+    flex: 1;                           /* prend la place restante : le footer reste en bas */
     width: 90%;
     max-width: 1150px;
-    margin: 40px auto;             /* auto = centré horizontalement */
+    margin: 40px auto;
+}
+
+/* Les boîtes : blanches mais légèrement transparentes, fond flouté derrière */
+.intro, .chiffres, #frise, #categories, #faq {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(10, 5, 40, 0.35);
+    padding: 30px;
 }
 
 h2 {
     font-size: 1.6em;
     margin-bottom: 20px;
     padding-left: 12px;
-    border-left: 5px solid #3182ce;
+    border-left: 5px solid #6d28d9;
 }
 
-/* =================== c. SECTION PRÉSENTATION =================== */
+
+/* =================== 4. SECTION PRÉSENTATION =================== */
+
 #presentation {
-    /* FLEXBOX n°5 : article et aside côte à côte */
+    /* FLEXBOX n°5 : article (3 parts) et aside (1 part) côte à côte */
     display: flex;
     gap: 30px;
     margin-bottom: 40px;
 }
 
 .intro {
-    flex: 3;                       /* 3 parts de largeur */
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex: 3;
 }
 
 .intro p {
@@ -165,13 +297,13 @@ h2 {
     text-align: justify;
 }
 
-/* pseudo-classe :first-of-type + pseudo-élément ::first-letter = lettrine */
+/* :first-of-type + ::first-letter = lettrine sur le 1er paragraphe */
 .intro p:first-of-type::first-letter {
     float: left;
     font-size: 2.8em;
     line-height: 1;
     margin-right: 8px;
-    color: #1e3a5f;
+    color: #6d28d9;
     font-weight: bold;
 }
 
@@ -179,24 +311,24 @@ h2 {
     margin: 0 0 20px 30px;
 }
 
-.intro li + li {                   /* frère adjacent + : espace entre deux li */
+.intro li + li {                       /* frère adjacent + : espace entre deux li */
     margin-top: 6px;
 }
 
 mark {
-    background-color: #bee3f8;
+    background-color: #e9d5ff;
     padding: 0 4px;
     border-radius: 4px;
 }
 
 abbr {
-    cursor: help;                  /* curseur « point d'interrogation » */
+    cursor: help;
     text-decoration: underline dotted;
 }
 
 blockquote {
-    background-color: #f5f7fa;
-    border-left: 4px solid #1e3a5f;
+    background-color: #f5f3ff;
+    border-left: 4px solid #6d28d9;
     padding: 15px 20px;
     font-style: italic;
     border-radius: 0 8px 8px 0;
@@ -210,47 +342,47 @@ blockquote cite {
 }
 
 .chiffres {
-    flex: 1;                       /* 1 part de largeur */
-    background-color: #ffffff;
-    border-top: 4px solid #3182ce;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex: 1;
+    border-top: 4px solid #6d28d9;
     /* FLEXBOX n°6 : les chiffres empilés */
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
 .chiffre {
-    background-color: #f5f7fa;
-    padding: 15px;
-    border-radius: 8px;
+    background-color: #f5f3ff;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.chiffre:hover {
+    transform: translateY(-5px);       /* la boîte monte légèrement */
 }
 
 .nombre {
-    font-size: 2em;
+    font-size: 1.9em;
     font-weight: bold;
-    color: #3182ce;
+    color: #6d28d9;
 }
 
 .source {
     font-size: 0.8em;
     color: #718096;
 }
-/* =================== FRISE : Hier → Aujourd'hui → Demain =================== */
+
+
+/* =================== 5. FRISE : Hier → Aujourd'hui → Demain =================== */
+
 #frise {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     margin-bottom: 40px;
 }
 
 .frise-etapes {
     list-style: none;
-    position: relative;                /* repère pour placer la ligne (::before) */
-    /* FLEXBOX : les 3 étapes côte à côte, réparties sur toute la largeur */
+    position: relative;                /* repère pour la ligne ::before */
+    /* FLEXBOX n°7 : les 3 étapes côte à côte */
     display: flex;
     justify-content: space-between;
     gap: 20px;
@@ -258,27 +390,27 @@ blockquote cite {
 
 /* La ligne de « métro » : une boîte vide dessinée derrière les points */
 .frise-etapes::before {
-    content: "";                       /* obligatoire pour afficher un ::before */
+    content: "";
     position: absolute;
-    top: 18px;                         /* au milieu des points (36px / 2) */
+    top: 18px;
     left: 16%;
     right: 16%;
     height: 4px;
-    background-color: #e2e8f0;
+    background: linear-gradient(to right, #c53030, #c05621, #2f855a);
     border-radius: 2px;
 }
 
 .etape {
-    flex: 1;                           /* les 3 étapes ont la même largeur */
+    flex: 1;
     position: relative;                /* passe au-dessus de la ligne */
     text-align: center;
 }
 
 .etape a {
     display: block;
-    color: inherit;                    /* garde la couleur du texte normal */
+    color: inherit;
     padding: 0 10px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     transition: background-color 0.3s;
 }
 
@@ -286,23 +418,21 @@ blockquote cite {
     background-color: #f5f7fa;
 }
 
-/* Les « stations » : des ronds blancs entourés de couleur */
 .point {
     display: block;
     width: 36px;
     height: 36px;
     margin: 0 auto 12px;
-    border-radius: 50%;                /* un carré à 50 % d'arrondi = un rond */
+    border-radius: 50%;                /* carré arrondi à 50 % = un rond */
     background-color: #ffffff;
     border: 4px solid #cbd5e0;
     transition: transform 0.3s, background-color 0.3s;
 }
 
 .etape a:hover .point {
-    transform: scale(1.3);             /* la station grossit au survol */
+    transform: scale(1.3);
 }
 
-/* Une couleur par étape (sélecteur classe + descendant) */
 .etape-hier .point        { border-color: #c53030; }
 .etape-aujourdhui .point  { border-color: #c05621; }
 .etape-demain .point      { border-color: #2f855a; }
@@ -329,34 +459,37 @@ blockquote cite {
     color: #4a5568;
 }
 
-/* =================== d. SECTION TABLEAU =================== */
+
+/* =================== 6. TABLEAU DES CATÉGORIES =================== */
+
 #categories {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 40px;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;     /* fusionne les bordures des cellules */
+    border-collapse: collapse;         /* fusionne les bordures des cellules */
 }
 
 caption {
-    caption-side: bottom;          /* la légende passe sous le tableau */
+    caption-side: bottom;              /* la légende passe sous le tableau */
     padding-top: 12px;
     font-style: italic;
     color: #718096;
 }
 
 thead th {
-    background-color: #1e3a5f;
+    background-color: #2d1466;
     color: #ffffff;
     padding: 14px;
     font-size: 0.85em;
-    text-transform: uppercase;     /* majuscules */
+    text-transform: uppercase;
     letter-spacing: 1px;
 }
+
+/* :first-child et :last-child : coins arrondis de l'en-tête */
+thead th:first-child { border-radius: 10px 0 0 0; }
+thead th:last-child  { border-radius: 0 10px 0 0; }
 
 td {
     padding: 14px;
@@ -364,16 +497,29 @@ td {
     border-bottom: 1px solid #e2e8f0;
 }
 
-tbody tr:nth-child(even) {         /* pseudo-classe :nth-child : 1 ligne sur 2 */
-    background-color: #f5f7fa;
+tbody tr {
+    transition: background-color 0.3s;
+}
+
+tbody tr:nth-child(even) {             /* :nth-child : une ligne sur deux */
+    background-color: rgba(245, 243, 255, 0.7);
 }
 
 tbody tr:hover {
-    background-color: #ebf8ff;
+    background-color: #ede9fe;
 }
 
-td img {
-    width: 100px;
+td img.photo-tableau {                 /* element.classe */
+    width: 150px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;                 /* recadre la photo sans la déformer */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s;
+}
+
+td img.photo-tableau:hover {
+    transform: scale(1.15);            /* zoom de la photo au survol */
 }
 
 td a {
@@ -383,12 +529,11 @@ td a {
     font-weight: bold;
 }
 
-/* classe + descendant : chaque lien prend la couleur de sa catégorie */
 .ligne-disparition a    { color: #c53030; background-color: #fff5f5; }
 .ligne-transformation a { color: #c05621; background-color: #fffaf0; }
 .ligne-emergents a      { color: #2f855a; background-color: #f0fff4; }
 
-td a::after {                      /* pseudo-élément ::after : ajoute une flèche */
+td a::after {
     content: " →";
 }
 
@@ -398,12 +543,70 @@ tfoot td {
     border-bottom: none;
 }
 
-/* =================== e. FOOTER =================== */
+
+/* =================== 7. FAQ (details / summary) =================== */
+
+details {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.3s;
+}
+
+details:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: bold;
+    color: #1e3a5f;
+    list-style: none;                  /* enlève le triangle par défaut */
+}
+
+summary::-webkit-details-marker {
+    display: none;                     /* même chose pour Chrome/Edge */
+}
+
+summary::before {                      /* notre propre signe « + » */
+    content: "+";
+    display: inline-block;
+    width: 24px;
+    color: #6d28d9;
+    font-size: 1.2em;
+    transition: transform 0.3s;
+}
+
+/* Sélecteur d'attribut [open] : quand le bloc est ouvert, le « + » pivote */
+details[open] summary::before {
+    transform: rotate(45deg);
+}
+
+details[open] {
+    border-color: #c4b5fd;
+}
+
+details p {
+    padding: 0 18px 16px 42px;
+    color: #4a5568;
+}
+
+details a {
+    color: #6d28d9;
+    font-weight: bold;
+}
+
+
+/* =================== 8. FOOTER =================== */
+
 footer {
-    background-color: #1e3a5f;
+    background-color: rgba(10, 6, 30, 0.8);
+    backdrop-filter: blur(8px);
     color: #e2e8f0;
     padding: 30px 60px;
-    /* FLEXBOX n°7 : les 2 blocs du footer côte à côte */
+    /* FLEXBOX n°8 : blocs du footer côte à côte */
     display: flex;
     justify-content: space-between;
     gap: 40px;
@@ -423,8 +626,12 @@ footer ul {
     list-style: square;
 }
 
-footer a[target="_blank"] {        /* attribut : liens externes */
-    color: #bee3f8;
+footer li + li {
+    margin-top: 4px;
+}
+
+footer a[target="_blank"] {            /* attribut : liens externes */
+    color: #c4b5fd;
 }
 
 footer a[target="_blank"]:hover {
@@ -433,10 +640,285 @@ footer a[target="_blank"]:hover {
 }
 
 address {
-    font-style: normal;            /* address est en italique par défaut */
+    font-style: normal;
     margin-top: 8px;
 }
-/* =================== ANIMATIONS (@keyframes) =================== */
+
+.credits {
+    margin-top: 8px;
+    font-size: 0.8em;
+    color: #a0aec0;
+}
+
+
+/* =================== 9. BOUTON « RETOUR EN HAUT » =================== */
+
+.bouton-haut {
+    position: fixed;                   /* fixé à l'écran, même quand on défile */
+    right: 25px;
+    bottom: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #6d28d9;
+    color: #ffffff;
+    font-size: 1.5em;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    z-index: 200;
+    /* FLEXBOX : centre la flèche dans le rond */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.bouton-haut:hover {
+    transform: translateY(-5px);
+    background-color: #5b21b6;
+}
+
+
+/* =================== 10. PAGE « SE PRÉPARER » (preparer.html) =================== */
+
+.surtitre {
+    display: inline-block;
+    background-color: #6d28d9;
+    color: #ffffff;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+}
+
+/* Les boîtes de cette page reprennent le style « verre » */
+#plan, #competences-cles, #formations, #checklist {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(10, 5, 40, 0.35);
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+/* --- Plan d'action : numéros dessinés avec un COMPTEUR CSS --- */
+.plan-etapes {
+    list-style: none;
+    counter-reset: etape;              /* crée un compteur nommé « etape », remis à 0 */
+    position: relative;
+}
+
+/* Le fil vertical qui relie les étapes */
+.plan-etapes::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background: linear-gradient(to bottom, #6d28d9, #2f855a);
+    border-radius: 2px;
+}
+
+.plan-etapes li {
+    counter-increment: etape;          /* +1 à chaque étape */
+    position: relative;
+    padding: 6px 0 22px 75px;
+}
+
+/* Le rond numéroté : son texte vient du compteur (counter) */
+.plan-etapes li::before {
+    content: counter(etape);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #6d28d9;
+    color: #ffffff;
+    font-size: 1.4em;
+    font-weight: bold;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    /* FLEXBOX : centre le numéro dans le rond */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.plan-etapes li:hover::before {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+/* :last-child : la dernière étape est en vert (objectif atteint) */
+.plan-etapes li:last-child::before {
+    background-color: #2f855a;
+}
+
+.plan-etapes h3 {
+    margin-bottom: 4px;
+}
+
+.plan-etapes p {
+    color: #4a5568;
+}
+
+/* --- Les 3 familles de compétences --- */
+.familles {
+    /* FLEXBOX : 3 cartes côte à côte */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.famille {
+    flex: 1 1 220px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    border-top: 6px solid #6d28d9;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.famille:hover {
+    transform: translateY(-6px);
+}
+
+.famille-tech     { border-top-color: #2b6cb0; }
+.famille-humain   { border-top-color: #d53f8c; }
+.famille-attitude { border-top-color: #2f855a; }
+
+.famille ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.famille li {
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.famille li:last-child {
+    border-bottom: none;
+}
+
+.famille li::before {
+    content: "▹ ";
+    color: #6d28d9;
+    font-weight: bold;
+}
+
+/* --- Le tableau des formations --- */
+#formations td:first-child {
+    text-align: left;
+}
+
+#formations small {
+    color: #718096;
+}
+
+#formations td a {
+    color: #ffffff;
+    background-color: #6d28d9;
+}
+
+#formations td a:hover {
+    background-color: #5b21b6;
+}
+
+/* --- Checklist sans JavaScript : input + label + :checked --- */
+.liste-cases {
+    counter-reset: coche;              /* compteur des cases cochées */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.liste-cases input {
+    /* on cache la vraie case… (pas avec display: none, sinon le compteur ne la compte pas) */
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.liste-cases label {                   /* …et on dessine la nôtre */
+    position: relative;
+    display: block;
+    padding: 12px 15px 12px 52px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.liste-cases label::before {           /* la case vide */
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin-top: -11px;
+    border: 2px solid #a0aec0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.liste-cases label:hover {
+    background-color: #f5f3ff;
+}
+
+/* :checked + label : quand la case est cochée, le label qui la suit change */
+.liste-cases input:checked {
+    counter-increment: coche;          /* +1 au compteur pour chaque case cochée */
+}
+
+.liste-cases input:checked + label {
+    background-color: #f0fff4;
+    color: #718096;
+    text-decoration: line-through;
+}
+
+.liste-cases input:checked + label::before {
+    content: "✔";
+    background-color: #2f855a;
+    border-color: #2f855a;
+    color: #ffffff;
+    font-size: 0.85em;
+    text-align: center;
+    line-height: 20px;
+}
+
+/* Navigation au clavier (touche Tab) : la case sélectionnée est entourée */
+.liste-cases input:focus-visible + label {
+    outline: 3px solid #6d28d9;
+    outline-offset: 2px;
+}
+
+/* Le résultat affiche la valeur du compteur */
+.resultat {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #6d28d9;
+}
+
+.resultat::after {
+    content: counter(coche) " / 6";
+}
+
+
+/* =================== 11. ANIMATIONS (@keyframes) =================== */
+
 /* Le header descend en apparaissant */
 @keyframes descendre {
     from { opacity: 0; transform: translateY(-30px); }
@@ -449,25 +931,30 @@ address {
     50%      { transform: scale(1.1); }
 }
 
-/* =================== RESPONSIVE (media queries) =================== */
-/* Tablettes / petits ordinateurs : moins de 900px de large */
+
+/* =================== 12. RESPONSIVE (media queries) =================== */
+
+/* Tablettes / petits ordinateurs : moins de 900px */
 @media screen and (max-width: 900px) {
     #banniere {
-        flex-direction: column;     /* logo+titre au-dessus, image en dessous */
+        flex-direction: column;        /* logo+titre au-dessus, image en dessous */
         text-align: center;
-        animation: descendre 0.8s ease-out;  /* le header descend en apparaissant */
         gap: 20px;
         padding: 25px 30px;
     }
     #presentation {
-        flex-direction: column;     /* l'article et l'aside l'un sous l'autre */
+        flex-direction: column;        /* article et aside l'un sous l'autre */
     }
-    #menu-principal ul {
-        flex-wrap: wrap;            /* les liens passent à la ligne si besoin */
+    #menu-principal > ul {
+        flex-wrap: wrap;
+    }
+    #menu-principal > ul > li > a {
+        padding: 14px 14px;
+        font-size: 0.95em;
     }
 }
 
-/* Téléphones : moins de 600px de large */
+/* Téléphones : moins de 600px */
 @media screen and (max-width: 600px) {
     .logo-titre {
         flex-direction: column;
@@ -475,25 +962,37 @@ address {
     #banniere h1 {
         font-size: 2em;
     }
+    .image-banniere img {
+        transform: none;
+    }
     #menu-principal {
         position: static;
     }
-    #menu-principal ul {
-        flex-direction: column;     /* menu vertical */
+    #menu-principal > ul {
+        flex-direction: column;        /* menu vertical */
         text-align: center;
     }
-    .intro, .chiffres, #categories, #frise {
+    /* Pas de survol sur téléphone : on n'affiche pas les sous-menus */
+    .sous-menu,
+    .fleche {
+        display: none;
+    }
+    .intro, .chiffres, #frise, #categories, #faq,
+    #plan, #competences-cles, #formations, #checklist {
         padding: 20px;
     }
+    .plan-etapes li {
+        padding-left: 65px;
+    }
     .frise-etapes {
-        flex-direction: column;     /* les étapes l'une sous l'autre */
+        flex-direction: column;
     }
     .frise-etapes::before {
-        display: none;              /* la ligne horizontale n'a plus de sens */
+        display: none;
     }
     /* Le tableau devient une pile de « cartes » */
     thead {
-        display: none;              /* on cache la ligne d'en-tête */
+        display: none;
     }
     table, tbody, tr, td {
         display: block;
@@ -502,12 +1001,16 @@ address {
     tbody tr {
         margin-bottom: 15px;
         border: 1px solid #e2e8f0;
-        border-radius: 8px;
+        border-radius: 10px;
     }
     footer {
         flex-direction: column;
         padding: 25px 20px;
     }
+    .bouton-haut {
+        right: 15px;
+        bottom: 15px;
+        width: 44px;
+        height: 44px;
+    }
 }
-
-/* Animations : étape 9 | Responsive (media queries) : étape 10 */
