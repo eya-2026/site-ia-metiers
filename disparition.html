@@ -7,18 +7,19 @@
     <!-- Feuille de style COMMUNE aux 3 pages de catégories -->
     <link rel="stylesheet" href="css/style-categories.css">
 </head>
-<!-- class="disparition" : permet au CSS de donner la couleur rouge à cette page
-     id="haut" : cible du lien « Haut de page » -->
+<!-- class="disparition" : le CSS choisit les couleurs, le fond et la photo de cette catégorie
+     id="haut" : cible du bouton « retour en haut » -->
 <body class="disparition" id="haut">
 
-    <!-- ===================== HEADER ===================== -->
+    <!-- ===================== HEADER : titre à gauche, photo de la catégorie à droite ===================== -->
     <header class="entete">
-        <a href="index.html"><img src="images/logo.svg" alt="Logo IA et Métiers – retour à l'accueil" class="logo"></a>
         <div class="titres">
+            <a href="index.html"><img src="images/logo.svg" alt="Logo IA et Métiers – retour à l'accueil" class="logo"></a>
+            <p class="numero">Catégorie 1 sur 3</p>
             <h1>Métiers en voie de disparition</h1>
-            <p>Quand l'automatisation remplace les tâches répétitives</p>
+            <p class="sous-titre">Quand l'automatisation remplace les tâches répétitives</p>
         </div>
-        <img src="images/disparition.svg" alt="Illustration : document barré, tâches répétitives" class="illustration">
+        <img src="images/photo-disparition.jpg" alt="Illustration : des robots travaillent sur ordinateur pendant que des employés attendent avec leur CV" class="photo-entete">
     </header>
 
     <!-- ===================== NAV : ancres vers les sections + retour accueil ===================== -->
@@ -38,84 +39,125 @@
             <!-- ===================== a. SECTION « Présentation » ===================== -->
             <section id="presentation">
                 <h2>Présentation</h2>
-                <p class="chapeau">Certaines professions reposent sur des tâches <strong>répétitives</strong>
-                   et <strong>prévisibles</strong>. Ce sont justement celles que l'IA sait le mieux automatiser.
-                   Deux technologies sont particulièrement en cause.</p>
+                <p class="chapeau">Certaines professions reposent sur des tâches <strong>répétitives</strong> et <strong>prévisibles</strong> :
+                   recopier des données, encaisser, répondre aux mêmes questions. Ce sont justement celles que l'IA
+                   sait le mieux automatiser. Deux grandes technologies sont en cause.</p>
 
                 <div class="articles">
                     <article class="article-techno">
                         <h3>L'OCR avancé et l'extraction de données</h3>
-                        <p>L'<abbr title="Optical Character Recognition">OCR</abbr> (reconnaissance optique
-                           de caractères), couplé à l'IA, sait lire une facture, un formulaire ou une pièce
-                           d'identité, comprendre ce qu'il contient et ranger les informations directement
-                           dans une base de données. La <em>saisie manuelle</em> devient inutile.</p>
+                        <p>L'<abbr title="Optical Character Recognition">OCR</abbr> (reconnaissance optique de caractères),
+                           couplé à l'IA, lit une facture, un formulaire ou une pièce d'identité, comprend ce qu'il contient
+                           et range les informations directement dans une base de données. La <em>saisie manuelle</em>
+                           devient inutile.</p>
                         <p class="exemple">Exemples : lecture automatique des factures, des bons de commande, des chèques.</p>
                     </article>
 
                     <article class="article-techno">
-                        <h3>Les agents virtuels vocaux</h3>
-                        <p>Grâce à l'<strong>IA générative</strong> et à la reconnaissance vocale, un agent
-                           virtuel répond au téléphone, comprend la demande du client et lui répond avec
-                           une voix naturelle, <em>24 h/24</em>, sans temps d'attente.</p>
-                        <p class="exemple">Exemples : serveurs vocaux intelligents, chatbots de service client.</p>
+                        <h3>Les caisses automatiques et les agents virtuels</h3>
+                        <p>Les caisses en libre-service et la <strong>vision par ordinateur</strong> permettent de payer sans caissier.
+                           Au téléphone, des agents virtuels fondés sur l'<strong>IA générative</strong> comprennent la
+                           demande du client et lui répondent avec une voix naturelle, <em>24 h/24</em>.</p>
+                        <p class="exemple">Exemples : magasins sans caisse, serveurs vocaux intelligents, chatbots de service client.</p>
                     </article>
                 </div>
 
                 <!-- figure + figcaption : un schéma avec sa légende -->
                 <figure class="schema">
-                    <img src="images/disparition.svg" alt="Schéma : les tâches répétitives sont automatisées">
-                    <figcaption>Tâche répétitive + technologie d'IA = risque élevé d'automatisation</figcaption>
+                    <img src="images/illu-disparition.jpg" alt="Illustration : une facture lue par OCR remplit une base de données, à côté d'une caisse automatique et d'un poste supprimé">
+                    <figcaption>L'OCR lit les documents et la caisse automatique remplace le passage en caisse</figcaption>
                 </figure>
             </section>
 
             <!-- ===================== b. SECTION « Liste des métiers » ===================== -->
             <section id="liste-metiers">
                 <h2>Liste des métiers</h2>
+                <p class="note-jauge">Survolez chaque carte (sur téléphone, tout est déjà affiché) pour découvrir la technologie responsable. Niveaux de risque estimés d'après le <em>Future of Jobs Report 2025</em> du Forum économique mondial.</p>
                 <div class="cartes">
 
-                    <article class="carte-metier">
-                        <h3>Opérateur de saisie de données</h3>
-                        <!-- dl / dt / dd : liste de description (terme + définition) -->
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Recopier à la main des informations depuis des documents papier.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>OCR avancé et IA d'extraction de données.</dd>
-                        </dl>
-                        <span class="badge">Risque élevé</span>
+                    <!-- id : permet au sous-menu de l'accueil d'arriver directement sur cette carte -->
+                    <article class="carte-metier" id="operateur-saisie">
+                        <div class="carte-interieur">
+                            <!-- RECTO : visible au départ -->
+                            <div class="face recto">
+                                <h3>Opérateur de saisie de données</h3>
+                                <p class="jauge-titre">Risque d'automatisation : <strong>Très élevé</strong></p>
+                                <!-- jauge : le fond gris + le remplissage (sa largeur dépend de la classe du niveau) -->
+                                <div class="jauge"><div class="jauge-rempli niveau-tres-fort"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <!-- VERSO : visible quand la carte se retourne -->
+                            <div class="face verso">
+                                <h3>Opérateur de saisie de données</h3>
+                                <!-- dl / dt / dd : liste de description (terme + définition) -->
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Recopier à la main des informations depuis des documents papier.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>OCR avancé et IA d'extraction de données.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="carte-metier">
-                        <h3>Agent de centre d'appels</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Répondre aux appels des clients et traiter les demandes simples.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Agents virtuels vocaux fondés sur l'IA générative.</dd>
-                        </dl>
-                        <span class="badge">Risque élevé</span>
+                    <article class="carte-metier" id="caissier">
+                        <div class="carte-interieur">
+                            <div class="face recto">
+                                <h3>Caissier</h3>
+                                <p class="jauge-titre">Risque d'automatisation : <strong>Élevé</strong></p>
+                                <div class="jauge"><div class="jauge-rempli niveau-fort"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Caissier</h3>
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Enregistrer les achats et encaisser les paiements.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Caisses automatiques, paiement mobile et vision par ordinateur.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="carte-metier">
-                        <h3>Caissier</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Enregistrer les achats et encaisser les paiements.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Caisses automatiques et vision par ordinateur (magasins sans caisse).</dd>
-                        </dl>
-                        <span class="badge">Risque moyen à élevé</span>
+                    <article class="carte-metier" id="assistant-administratif">
+                        <div class="carte-interieur">
+                            <div class="face recto">
+                                <h3>Assistant administratif</h3>
+                                <p class="jauge-titre">Risque d'automatisation : <strong>Élevé</strong></p>
+                                <div class="jauge"><div class="jauge-rempli niveau-fort"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Assistant administratif</h3>
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Gérer les rendez-vous, les plannings et les courriers simples.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Assistants numériques et IA générative qui rédigent et planifient.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="carte-metier">
-                        <h3>Assistant administratif</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Prendre des rendez-vous, organiser des plannings, rédiger des courriers simples.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Assistants numériques et chatbots de prise de rendez-vous.</dd>
-                        </dl>
-                        <span class="badge">Risque moyen</span>
+                    <article class="carte-metier" id="agent-centre-appels">
+                        <div class="carte-interieur">
+                            <div class="face recto">
+                                <h3>Agent de centre d'appels</h3>
+                                <p class="jauge-titre">Risque d'automatisation : <strong>Moyen</strong></p>
+                                <div class="jauge"><div class="jauge-rempli niveau-moyen"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Agent de centre d'appels</h3>
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Répondre aux appels des clients et traiter les demandes simples.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Agents vocaux et chatbots fondés sur l'IA générative.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
 
                 </div>
@@ -124,32 +166,38 @@
             <!-- ===================== c. SECTION « Compétences » (ici : pour se reconvertir) ===================== -->
             <section id="competences">
                 <h2>Principales compétences à acquérir</h2>
-                <p>Pour ces métiers, l'enjeu est surtout de <strong>se reconvertir</strong>.
-                   Voici les compétences qui aident à rebondir :</p>
+                <p>Pour ces métiers, l'enjeu est surtout de <strong>se reconvertir</strong>. Voici les compétences qui aident à rebondir :</p>
                 <ul class="liste-competences">
-                    <li><strong>Compétences numériques de base</strong> : maîtriser les outils bureautiques et les logiciels qui automatisent la saisie.</li>
+                    <li><strong>Compétences numériques</strong> : maîtriser les outils bureautiques et les logiciels qui automatisent la saisie.</li>
                     <li><strong>Supervision des outils d'IA</strong> : contrôler et corriger les résultats produits par l'OCR ou les chatbots.</li>
                     <li><strong>Relation client à forte valeur</strong> : gérer les cas complexes que la machine ne sait pas traiter (empathie, négociation).</li>
                     <li><strong>Formation continue</strong> : suivre des formations courtes pour évoluer vers un métier en transformation.</li>
                 </ul>
                 <blockquote>
-                    « Le problème n'est pas que la machine fasse le travail, mais que l'humain
-                    ne se prépare pas au travail suivant. »
-                    <cite>— idée reprise dans de nombreux rapports sur l'avenir du travail</cite>
+                    « Les employés de bureau et de secrétariat, notamment les caissiers et les assistants administratifs,
+                    devraient connaître le plus fort recul en nombre d'emplois. »
+                    <cite>— Forum économique mondial, <em>Future of Jobs Report 2025</em> (traduction)</cite>
                 </blockquote>
             </section>
         </main>
 
-        <!-- ===================== d. ASIDE : vidéo YouTube ===================== -->
+        <!-- ===================== d. ASIDE : vidéo YouTube + chiffre clé ===================== -->
         <aside>
             <h3>En vidéo</h3>
             <div class="video">
                 <!-- iframe : affiche une autre page (ici le lecteur YouTube) dans notre page -->
                 <iframe src="https://www.youtube.com/embed/Z6YBbleqslk"
-                        title="Les métiers les plus impactés par l'IA"
+                        title="Top 40 des métiers les plus impactés par l'IA"
+                        loading="lazy"
                         allowfullscreen></iframe>
             </div>
-                        <p class="legende">Les métiers les plus impactés par l'IA (YouTube)</p>
+            <p class="legende">Top 40 des métiers les plus impactés par l'IA (YouTube)</p>
+
+            <div class="le-saviez-vous">
+                <h3>Le saviez-vous ?</h3>
+                <p>Les trois métiers qui reculent le plus vite d'ici 2030 sont les employés de poste, les guichetiers de banque et les <strong>opérateurs de saisie</strong>.</p>
+                <p class="source">Source : Forum économique mondial, 2025</p>
+            </div>
         </aside>
     </div>
 
@@ -158,6 +206,7 @@
         <div class="bloc-footer">
             <h3>Articles sur cette catégorie</h3>
             <ul>
+                <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">Forum économique mondial – Future of Jobs Report 2025</a></li>
                 <li><a href="https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-voici-metiers-plus-menaces-intelligence-artificielle-selon-etudes-plus-recentes-w2t8-136354/" target="_blank">Futura Sciences – Les métiers les plus menacés par l'IA</a></li>
                 <li><a href="https://culture-rh.com/disparition-metiers-ia/" target="_blank">Culture RH – La disparition des métiers avec l'IA</a></li>
             </ul>
@@ -170,8 +219,19 @@
                 <li><a href="https://www.facebook.com/search/top?q=m%C3%A9tiers%20disparition%20intelligence%20artificielle" target="_blank">Facebook</a></li>
             </ul>
         </div>
-        <p class="haut-page"><a href="#haut">&#8679; Haut de page</a></p>
+        <div class="bloc-footer">
+            <h3>Autres pages</h3>
+            <ul>
+                <li><a href="transformation.html">Métiers en transformation</a></li>
+                <li><a href="emergents.html">Métiers émergents</a></li>
+                <li><a href="preparer.html">Guide : se préparer à l'ère de l'IA</a></li>
+            </ul>
+            <address>Nour El Houda Ouerghi et Eya Fehri – ISG Tunis</address>
+        </div>
     </footer>
+
+    <!-- Bouton flottant « retour en haut » (position: fixed en CSS) -->
+    <a href="#haut" class="bouton-haut" title="Revenir en haut de la page">&#8679;</a>
 
 </body>
 </html>

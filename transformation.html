@@ -4,21 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IA &amp; Métiers – Métiers en transformation</title>
+    <!-- Feuille de style COMMUNE aux 3 pages de catégories -->
     <link rel="stylesheet" href="css/style-categories.css">
 </head>
+<!-- class="transformation" : le CSS choisit les couleurs, le fond et la photo de cette catégorie
+     id="haut" : cible du bouton « retour en haut » -->
 <body class="transformation" id="haut">
 
-    <!-- ===================== HEADER ===================== -->
+    <!-- ===================== HEADER : titre à gauche, photo de la catégorie à droite ===================== -->
     <header class="entete">
-        <img src="images/logo.svg" alt="Logo IA &amp; Métiers" class="logo">
         <div class="titres">
+            <a href="index.html"><img src="images/logo.svg" alt="Logo IA et Métiers – retour à l'accueil" class="logo"></a>
+            <p class="numero">Catégorie 2 sur 3</p>
             <h1>Métiers en transformation</h1>
-            <p>Quand l'humain collabore avec la machine</p>
+            <p class="sous-titre">Quand l'humain collabore avec la machine</p>
         </div>
-        <img src="images/transformation.svg" alt="Illustration : métiers en transformation" class="illustration">
+        <img src="images/photo-transformation.jpg" alt="Illustration : une radiologue aidée par l'IA et une développeuse aidée par un robot assistant" class="photo-entete">
     </header>
 
-    <!-- ===================== NAV : sections de la page + retour à l'accueil ===================== -->
+    <!-- ===================== NAV : ancres vers les sections + retour accueil ===================== -->
     <nav id="menu-sections">
         <ul>
             <li><a href="index.html" class="retour">&#8962; Accueil</a></li>
@@ -28,92 +32,170 @@
         </ul>
     </nav>
 
+    <!-- conteneur : regroupe main + aside pour les placer côte à côte avec Flexbox -->
     <div class="conteneur">
         <main>
-            <!-- ===================== a. SECTION Présentation ===================== -->
+
+            <!-- ===================== a. SECTION « Présentation » ===================== -->
             <section id="presentation">
                 <h2>Présentation</h2>
+                <p class="chapeau">Beaucoup de métiers ne disparaissent pas : ils évoluent vers une <strong>hybridation</strong>, où
+                   l'humain travaille <em>avec</em> la machine. L'IA prend en charge les tâches longues ou répétitives,
+                   l'humain garde l'expertise, le contact et la décision.</p>
+
                 <div class="articles">
                     <article class="article-techno">
                         <h3>Le machine learning au service des experts</h3>
-                        <p>Le <em>machine learning</em> (apprentissage automatique) permet à un programme d'apprendre à partir de milliers d'exemples. En médecine, il aide à repérer sur une image des anomalies parfois invisibles, même pour l'œil d'un spécialiste. L'expert reste responsable de la décision finale.</p>
-                        <p class="exemple">Exemple : détection de tumeurs sur des radiographies et des scanners.</p>
+                        <p>Le <em>machine learning</em> (apprentissage automatique) permet à un programme d'apprendre à partir
+                           de milliers d'exemples. En radiologie, il aide à repérer sur une image des anomalies parfois
+                           difficiles à voir. Le médecin reste <strong>responsable du diagnostic</strong>.</p>
+                        <p class="exemple">Exemples : détection de nodules, de fractures ou de tumeurs sur des radiographies et des scanners.</p>
                     </article>
+
                     <article class="article-techno">
                         <h3>Les assistants de code et le « vibe coding »</h3>
-                        <p>Les développeurs utilisent des assistants d'IA qui proposent du code, expliquent des erreurs ou génèrent une page entière à partir d'une simple description. On parle de <strong>vibe coding</strong> : le développeur décrit ce qu'il veut, l'IA produit, et lui vérifie et corrige.</p>
-                        <p class="exemple">Exemple : générer la structure HTML d'une page puis l'adapter à la main.</p>
+                        <p>Les développeurs utilisent des assistants d'IA qui proposent du code, expliquent des erreurs ou
+                           génèrent une page à partir d'une simple description. On parle de <strong>vibe coding</strong> :
+                           le développeur décrit ce qu'il veut, l'IA produit, et lui vérifie et corrige.</p>
+                        <p class="exemple">Exemples : générer la structure HTML d'une page, puis l'adapter et la corriger à la main.</p>
                     </article>
                 </div>
+
+                <!-- figure + figcaption : un schéma avec sa légende -->
+                <figure class="schema">
+                    <img src="images/illu-transformation.jpg" alt="Illustration : un comptable présente un bilan prévisionnel calculé par l'IA">
+                    <figcaption>Le comptable s'appuie sur les prévisions de l'IA, mais c'est lui qui conseille l'entreprise</figcaption>
+                </figure>
             </section>
 
-            <!-- ===================== b. SECTION Liste des métiers ===================== -->
+            <!-- ===================== b. SECTION « Liste des métiers » ===================== -->
             <section id="liste-metiers">
                 <h2>Liste des métiers</h2>
+                <p class="note-jauge">Survolez chaque carte (sur téléphone, tout est déjà affiché) pour découvrir la technologie qui transforme le métier. Niveaux estimés à partir des articles cités en bas de page.</p>
                 <div class="cartes">
-                    <article class="carte-metier">
-                        <h3>Radiologue</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Analyser les images médicales et poser un diagnostic.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Machine learning pour la détection de tumeurs et de fractures</dd>
-                        </dl>
-                        <span class="badge">Hybridation</span>
+
+                    <!-- id : permet au sous-menu de l'accueil d'arriver directement sur cette carte -->
+                    <article class="carte-metier" id="radiologue">
+                        <div class="carte-interieur">
+                            <!-- RECTO : visible au départ -->
+                            <div class="face recto">
+                                <h3>Radiologue</h3>
+                                <p class="jauge-titre">Degré de transformation : <strong>Fort</strong></p>
+                                <!-- jauge : le fond gris + le remplissage (sa largeur dépend de la classe du niveau) -->
+                                <div class="jauge"><div class="jauge-rempli niveau-fort"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <!-- VERSO : visible quand la carte se retourne -->
+                            <div class="face verso">
+                                <h3>Radiologue</h3>
+                                <!-- dl / dt / dd : liste de description (terme + définition) -->
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Analyser les images médicales et poser un diagnostic.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Machine learning pour la détection d'anomalies sur les images.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
-                    <article class="carte-metier">
-                        <h3>Développeur web</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Concevoir et coder des sites et des applications.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Assistants de code basés sur l'IA générative (vibe coding)</dd>
-                        </dl>
-                        <span class="badge">Hybridation</span>
+
+                    <article class="carte-metier" id="developpeur-web">
+                        <div class="carte-interieur">
+                            <div class="face recto">
+                                <h3>Développeur web</h3>
+                                <p class="jauge-titre">Degré de transformation : <strong>Très fort</strong></p>
+                                <div class="jauge"><div class="jauge-rempli niveau-tres-fort"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Développeur web</h3>
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Concevoir et coder des sites et des applications.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Assistants de code fondés sur l'IA générative (vibe coding).</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
-                    <article class="carte-metier">
-                        <h3>Comptable</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Tenir les comptes, préparer les bilans et conseiller l'entreprise.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Automatisation de la saisie et analyse prédictive</dd>
-                        </dl>
-                        <span class="badge">Hybridation</span>
+
+                    <article class="carte-metier" id="comptable">
+                        <div class="carte-interieur">
+                            <div class="face recto">
+                                <h3>Comptable</h3>
+                                <p class="jauge-titre">Degré de transformation : <strong>Fort</strong></p>
+                                <div class="jauge"><div class="jauge-rempli niveau-fort"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Comptable</h3>
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Tenir les comptes, préparer les bilans et conseiller l'entreprise.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Automatisation de la saisie et analyse prédictive.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
-                    <article class="carte-metier">
-                        <h3>Enseignant</h3>
-                        <dl>
-                            <dt>Rôle actuel</dt>
-                            <dd>Transmettre des connaissances et accompagner les apprenants.</dd>
-                            <dt>Technologie responsable</dt>
-                            <dd>Plateformes d'apprentissage personnalisé par l'IA</dd>
-                        </dl>
-                        <span class="badge">Hybridation</span>
+
+                    <article class="carte-metier" id="enseignant">
+                        <div class="carte-interieur">
+                            <div class="face recto">
+                                <h3>Enseignant</h3>
+                                <p class="jauge-titre">Degré de transformation : <strong>Moyen</strong></p>
+                                <div class="jauge"><div class="jauge-rempli niveau-moyen"></div></div>
+                                <p class="astuce">Survolez pour voir le détail &#8635;</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Enseignant</h3>
+                                <dl>
+                                    <dt>Rôle actuel</dt>
+                                    <dd>Transmettre des connaissances et accompagner les apprenants.</dd>
+                                    <dt>Technologie responsable</dt>
+                                    <dd>Plateformes d'apprentissage personnalisé et IA générative.</dd>
+                                </dl>
+                            </div>
+                        </div>
                     </article>
+
                 </div>
             </section>
 
-            <!-- ===================== c. SECTION Compétences ===================== -->
+            <!-- ===================== c. SECTION « Compétences » ===================== -->
             <section id="competences">
                 <h2>Principales compétences à acquérir</h2>
                 <p>Pour garder sa place, le professionnel doit apprendre à <strong>travailler avec l'IA</strong> :</p>
                 <ul class="liste-competences">
                     <li><strong>Maîtrise des outils d'IA de son domaine</strong> : savoir utiliser les logiciels d'aide au diagnostic, les assistants de code, etc.</li>
-                    <li><strong>Esprit critique</strong> : vérifier les résultats de l'IA, détecter ses erreurs et ses biais.</li>
+                    <li><strong>Esprit critique</strong> : vérifier les résultats de l'IA, repérer ses erreurs et ses biais.</li>
                     <li><strong>Culture de la donnée</strong> : comprendre d'où viennent les données et comment elles sont utilisées.</li>
                     <li><strong>Compétences humaines</strong> : communication, empathie, prise de décision : ce que la machine ne remplace pas.</li>
                 </ul>
+                <blockquote>
+                    « Les radiologues qui utilisent l'IA remplaceront les radiologues qui ne l'utilisent pas. »
+                    <cite>— Curtis Langlotz, radiologue à l'université Stanford (<em>Radiology: Artificial Intelligence</em>, 2019)</cite>
+                </blockquote>
             </section>
         </main>
 
-        <!-- ===================== d. ASIDE : vidéo YouTube ===================== -->
+        <!-- ===================== d. ASIDE : vidéo YouTube + chiffre clé ===================== -->
         <aside>
             <h3>En vidéo</h3>
             <div class="video">
-                <iframe src="https://www.youtube.com/embed/2HMPRXstSvQ" title="L'IA en radiologie" allowfullscreen></iframe>
+                <!-- iframe : affiche une autre page (ici le lecteur YouTube) dans notre page -->
+                <iframe src="https://www.youtube.com/embed/2HMPRXstSvQ"
+                        title="L'intelligence artificielle en radiologie"
+                        loading="lazy"
+                        allowfullscreen></iframe>
             </div>
-            <p class="legende">L'IA en radiologie</p>
+            <p class="legende">L'intelligence artificielle en radiologie (YouTube)</p>
+
+            <div class="le-saviez-vous">
+                <h3>Le saviez-vous ?</h3>
+                <p><strong>86 %</strong> des employeurs pensent que l'IA et le traitement de l'information transformeront leur entreprise d'ici 2030.</p>
+                <p class="source">Source : Forum économique mondial, 2025</p>
+            </div>
         </aside>
     </div>
 
@@ -123,19 +205,31 @@
             <h3>Articles sur cette catégorie</h3>
             <ul>
                 <li><a href="https://theconversation.com/radiologie-pourquoi-lia-na-toujours-pas-remplace-le-medecin-185319" target="_blank">The Conversation – Radiologie : pourquoi l'IA n'a pas remplacé le médecin</a></li>
+                <li><a href="https://pubs.rsna.org/doi/full/10.1148/ryai.2019190058" target="_blank">Radiology: AI – Will Artificial Intelligence Replace Radiologists?</a></li>
                 <li><a href="https://pro.campus.sanofi/fr/intelligence-artificielle-et-medecine/articles/focus-sur-l-ia-en-radiologie" target="_blank">Campus Sanofi – Focus sur l'IA en radiologie</a></li>
             </ul>
         </div>
         <div class="bloc-footer">
             <h3>Réseaux sociaux</h3>
             <ul class="reseaux">
-                <li><a href="https://www.linkedin.com/search/results/content/?keywords=IA%20m%C3%A9tiers" target="_blank">LinkedIn</a></li>
-                <li><a href="https://www.youtube.com/results?search_query=IA+transformation+m%C3%A9tiers" target="_blank">YouTube</a></li>
-                <li><a href="https://www.facebook.com/search/top?q=intelligence%20artificielle%20m%C3%A9tiers" target="_blank">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/search/results/content/?keywords=IA%20transformation%20m%C3%A9tiers" target="_blank">LinkedIn</a></li>
+                <li><a href="https://www.youtube.com/results?search_query=IA+radiologie+vibe+coding" target="_blank">YouTube</a></li>
+                <li><a href="https://www.facebook.com/search/top?q=intelligence%20artificielle%20transformation%20m%C3%A9tiers" target="_blank">Facebook</a></li>
             </ul>
         </div>
-        <p class="haut-page"><a href="#haut">&#8679; Haut de page</a></p>
+        <div class="bloc-footer">
+            <h3>Autres pages</h3>
+            <ul>
+                <li><a href="disparition.html">Métiers en voie de disparition</a></li>
+                <li><a href="emergents.html">Métiers émergents</a></li>
+                <li><a href="preparer.html">Guide : se préparer à l'ère de l'IA</a></li>
+            </ul>
+            <address>Nour El Houda Ouerghi et Eya Fehri – ISG Tunis</address>
+        </div>
     </footer>
+
+    <!-- Bouton flottant « retour en haut » (position: fixed en CSS) -->
+    <a href="#haut" class="bouton-haut" title="Revenir en haut de la page">&#8679;</a>
 
 </body>
 </html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide pour se préparer aux métiers de demain à l'ère de l'Intelligence Artificielle">
+    <title>IA &amp; Métiers – Se préparer</title>
+    <!-- Cette page utilise la feuille de la page principale (l'énoncé impose 2 fichiers CSS) -->
+    <link rel="stylesheet" href="css/style-index.css">
+</head>
+<!-- class="page-guide" : quelques réglages propres à cette page dans style-index.css -->
+<body id="haut" class="page-guide">
+
+    <!-- ===================== HEADER ===================== -->
+    <header id="banniere">
+        <div class="logo-titre">
+            <a href="index.html"><img src="images/logo.svg" alt="Logo IA et Métiers – retour à l'accueil" class="logo"></a>
+            <div>
+                <p class="surtitre">Guide pratique</p>
+                <h1>Se préparer à l'ère de l'IA</h1>
+                <p class="slogan">Compétences, formations et plan d'action pour les étudiants</p>
+            </div>
+        </div>
+        <figure class="image-banniere">
+            <img src="images/illu-guide.jpg" alt="Illustration : une étudiante gravit les 5 étapes de son plan d'action, avec un certificat">
+            <figcaption>Apprendre aujourd'hui les compétences de demain</figcaption>
+        </figure>
+    </header>
+
+    <!-- ===================== NAV (même menu que l'accueil) ===================== -->
+    <nav id="menu-principal">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+
+            <li class="menu-deroulant menu-disparition">
+                <a href="disparition.html">Métiers en voie de disparition <span class="fleche">&#9662;</span></a>
+                <ul class="sous-menu">
+                    <li><a href="disparition.html#operateur-saisie">Opérateur de saisie de données</a></li>
+                    <li><a href="disparition.html#caissier">Caissier</a></li>
+                    <li><a href="disparition.html#assistant-administratif">Assistant administratif</a></li>
+                    <li><a href="disparition.html#agent-centre-appels">Agent de centre d'appels</a></li>
+                    <li class="voir-tout"><a href="disparition.html">Voir toute la catégorie</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-deroulant menu-transformation">
+                <a href="transformation.html">Métiers en transformation <span class="fleche">&#9662;</span></a>
+                <ul class="sous-menu">
+                    <li><a href="transformation.html#radiologue">Radiologue</a></li>
+                    <li><a href="transformation.html#developpeur-web">Développeur web</a></li>
+                    <li><a href="transformation.html#comptable">Comptable</a></li>
+                    <li><a href="transformation.html#enseignant">Enseignant</a></li>
+                    <li class="voir-tout"><a href="transformation.html">Voir toute la catégorie</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-deroulant menu-emergents">
+                <a href="emergents.html">Métiers émergents <span class="fleche">&#9662;</span></a>
+                <ul class="sous-menu">
+                    <li><a href="emergents.html#ingenieur-prompt">Ingénieur prompt</a></li>
+                    <li><a href="emergents.html#ethicien-ia">Éthicien de l'IA</a></li>
+                    <li><a href="emergents.html#auditeur-algorithmes">Auditeur d'algorithmes</a></li>
+                    <li><a href="emergents.html#specialiste-ia">Spécialiste IA et machine learning</a></li>
+                    <li class="voir-tout"><a href="emergents.html">Voir toute la catégorie</a></li>
+                </ul>
+            </li>
+
+            <li><a href="preparer.html" class="actif">Se préparer</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- ===================== POURQUOI SE PRÉPARER ===================== -->
+        <section id="presentation">
+            <article class="intro">
+                <h2>Pourquoi se préparer dès maintenant ?</h2>
+                <p>L'IA ne fait pas que supprimer ou créer des métiers : elle change surtout les
+                   <strong>compétences</strong> attendues dans presque tous les emplois. D'après le Forum
+                   économique mondial, les employeurs s'attendent à ce que <mark>39 % des compétences clés</mark>
+                   des travailleurs changent d'ici 2030.</p>
+                <p>Pour un étudiant, c'est une chance : on peut construire dès aujourd'hui le profil que
+                   les entreprises rechercheront demain. Ce guide propose un <em>plan d'action concret</em>,
+                   les <em>compétences à viser</em> et des <em>formations gratuites</em> pour commencer.</p>
+                <blockquote>
+                    Les compétences en IA et big data, en réseaux et cybersécurité, et la culture
+                    technologique sont les trois compétences dont la demande augmente le plus vite.
+                    <cite>— Forum économique mondial, <em>Future of Jobs Report 2025</em> (résumé)</cite>
+                </blockquote>
+            </article>
+
+            <aside class="chiffres">
+                <h3>À retenir</h3>
+                <div class="chiffre">
+                    <span class="nombre">39 %</span>
+                    <p>des compétences clés vont changer d'ici 2030</p>
+                </div>
+                <div class="chiffre">
+                    <span class="nombre">63 %</span>
+                    <p>des employeurs voient le manque de compétences comme le 1er frein</p>
+                </div>
+                <p class="source">Source : Forum économique mondial, <em>Future of Jobs Report 2025</em></p>
+            </aside>
+        </section>
+
+        <!-- ===================== PLAN D'ACTION EN 5 ÉTAPES =====================
+             ol + compteurs CSS (counter) : les numéros sont dessinés en CSS -->
+        <section id="plan">
+            <h2>Mon plan d'action en 5 étapes</h2>
+            <ol class="plan-etapes">
+                <li>
+                    <h3>Comprendre les bases de l'IA</h3>
+                    <p>Savoir ce qu'est un modèle, des données d'entraînement, un biais. Pas besoin d'être
+                       mathématicien : un cours d'introduction suffit pour commencer.</p>
+                </li>
+                <li>
+                    <h3>Pratiquer avec les outils, avec un esprit critique</h3>
+                    <p>Utiliser des assistants d'IA pour ses cours ou ses projets, apprendre à rédiger de bons
+                       prompts… et toujours <strong>vérifier</strong> les réponses et citer ses sources.</p>
+                </li>
+                <li>
+                    <h3>Acquérir une compétence technique</h3>
+                    <p>Choisir un domaine et s'y entraîner : analyse de données, Python, bases de données,
+                       développement web (HTML, CSS…), cybersécurité.</p>
+                </li>
+                <li>
+                    <h3>Renforcer ses compétences humaines</h3>
+                    <p>Communication, travail en équipe, créativité, sens critique, capacité à apprendre :
+                       ce sont elles qui font la différence face à la machine.</p>
+                </li>
+                <li>
+                    <h3>Montrer ce que l'on sait faire</h3>
+                    <p>Construire un petit portfolio : projets publiés sur GitHub (comme ce site !),
+                       certificats de cours en ligne, stages et projets de groupe.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ===================== LES COMPÉTENCES CLÉS ===================== -->
+        <section id="competences-cles">
+            <h2>Les compétences clés à viser</h2>
+            <div class="familles">
+                <article class="famille famille-tech">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>IA et big data</li>
+                        <li>Réseaux et cybersécurité</li>
+                        <li>Culture technologique</li>
+                        <li>Programmation et web</li>
+                    </ul>
+                </article>
+                <article class="famille famille-humain">
+                    <h3>Humaines</h3>
+                    <ul>
+                        <li>Pensée analytique</li>
+                        <li>Créativité</li>
+                        <li>Leadership et influence</li>
+                        <li>Écoute et empathie</li>
+                    </ul>
+                </article>
+                <article class="famille famille-attitude">
+                    <h3>Attitudes</h3>
+                    <ul>
+                        <li>Curiosité</li>
+                        <li>Apprendre tout au long de la vie</li>
+                        <li>Résilience et flexibilité</li>
+                        <li>Autonomie</li>
+                    </ul>
+                </article>
+            </div>
+            <p class="source">D'après les compétences mises en avant par le <em>Future of Jobs Report 2025</em>.</p>
+        </section>
+
+        <!-- ===================== FORMATIONS GRATUITES ===================== -->
+        <section id="formations">
+            <h2>Des formations gratuites pour commencer</h2>
+            <table>
+                <caption>Toutes ces ressources sont gratuites et accessibles en ligne</caption>
+                <thead>
+                    <tr>
+                        <th>Ressource</th>
+                        <th>Ce que l'on apprend</th>
+                        <th>Durée</th>
+                        <th>Lien</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Elements of AI</strong><br><small>Université d'Helsinki</small></td>
+                        <td>Les bases de l'IA, sans programmation ni mathématiques (existe en français)</td>
+                        <td>environ 25 h</td>
+                        <td><a href="https://www.elementsofai.com/" target="_blank">Ouvrir</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kaggle Learn</strong></td>
+                        <td>Python, analyse de données, machine learning, éthique de l'IA (en anglais)</td>
+                        <td>quelques heures par cours</td>
+                        <td><a href="https://www.kaggle.com/learn" target="_blank">Ouvrir</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MDN Web Docs</strong><br><small>Mozilla</small></td>
+                        <td>Documentation de référence en HTML, CSS et JavaScript</td>
+                        <td>à son rythme</td>
+                        <td><a href="https://developer.mozilla.org/fr/" target="_blank">Ouvrir</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>W3Schools</strong></td>
+                        <td>Tutoriels et exercices pas à pas en HTML et CSS</td>
+                        <td>à son rythme</td>
+                        <td><a href="https://www.w3schools.com/" target="_blank">Ouvrir</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===================== CHECKLIST INTERACTIVE (sans JavaScript) =====================
+             input type="checkbox" + label : le CSS barre la ligne quand on coche (:checked)
+             et compte les cases cochées avec un compteur CSS. -->
+        <section id="checklist">
+            <h2>Ma checklist pour être prêt</h2>
+            <p>Cochez ce que vous avez déjà fait :</p>
+            <div class="liste-cases">
+                <input type="checkbox" id="c1"><label for="c1">J'ai suivi un cours d'introduction à l'IA</label>
+                <input type="checkbox" id="c2"><label for="c2">J'utilise un assistant d'IA en vérifiant ses réponses</label>
+                <input type="checkbox" id="c3"><label for="c3">Je pratique une compétence technique chaque semaine</label>
+                <input type="checkbox" id="c4"><label for="c4">J'ai publié un projet en ligne (GitHub…)</label>
+                <input type="checkbox" id="c5"><label for="c5">Je travaille mes compétences humaines (oral, équipe)</label>
+                <input type="checkbox" id="c6"><label for="c6">Je me tiens informé de l'évolution des métiers</label>
+                <p class="resultat">Étapes validées : </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="bloc-footer">
+            <h3>Sources du guide</h3>
+            <ul>
+                <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">Forum économique mondial – Future of Jobs Report 2025</a></li>
+                <li><a href="https://www.elementsofai.com/" target="_blank">Elements of AI – cours gratuit</a></li>
+                <li><a href="https://www.kaggle.com/learn" target="_blank">Kaggle Learn – micro-cours gratuits</a></li>
+            </ul>
+        </div>
+        <div class="bloc-footer">
+            <h3>À propos</h3>
+            <p>Mini-projet Programmation Web 1 – ISG Tunis – 2026/2027</p>
+            <address>Réalisé par : Nour El Houda Ouerghi et Eya Fehri</address>
+            <p class="credits">Textes et illustrations réalisés avec l'aide d'une IA générative (voir le rapport).</p>
+        </div>
+    </footer>
+
+    <a href="#haut" class="bouton-haut" title="Revenir en haut de la page">&#8679;</a>
+
+</body>
+</html>
